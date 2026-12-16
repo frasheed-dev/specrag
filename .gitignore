@@ -48,6 +48,9 @@ htmlcov/
 .cache/
 hf_cache/
 
+# Local walkthrough notes (unpublished drafts)
+WALKTHROUGH/
+
 # OS
 .DS_Store
 Thumbs.db

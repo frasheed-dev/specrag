@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 524" width="1160" height="524" role="img" aria-label="Naive Fixed-Window RAG vs SpecRAG Structure-Aware Hybrid Architecture">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, monospace; }
+    </style>
+    <pattern id="goldDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.9" fill="#f5b82e" opacity="0.09" />
+    </pattern>
+  </defs>
+
+  <!-- GenAI Pro Dark Canvas (#0d1117) -->
+  <rect width="1160" height="524" rx="14" fill="#0d1117" />
+  <rect width="1160" height="524" rx="14" fill="url(#goldDots)" />
+  <rect x="12" y="12" width="1136" height="500" rx="10" fill="none" stroke="#2e3748" stroke-width="1.3" />
+
+  <!-- Title -->
+  <text x="580" y="50" text-anchor="middle" class="sans" fill="#f5f7fa" font-size="22" font-weight="700">
+    Why Fixed-Window Dense RAG Fails — and How <tspan fill="#f5b82e">SpecRAG</tspan> Resolves It
+  </text>
+  <text x="580" y="74" text-anchor="middle" class="sans" fill="#9aa7bc" font-size="13.5">
+    Side-by-side comparison on multi-column technical specifications (NVIDIA H100 NVL &amp; TechQA)
+  </text>
+
+  <!-- ==================== LEFT PANEL: PHASE A (NAIVE) ==================== -->
+  <rect x="34" y="96" width="528" height="394" rx="12" fill="#161b24" stroke="#7f1d1d" stroke-width="1.5" />
+  <rect x="34" y="96" width="528" height="40" rx="12" fill="#2a1215" />
+  <rect x="34" y="124" width="528" height="12" fill="#2a1215" />
+  <text x="54" y="121" class="mono" fill="#fca5a5" font-size="13" font-weight="700">PHASE A · NAIVE BASELINE (500-CHAR FIXED WINDOW)</text>
+
+  <!-- Chunk 1 -->
+  <rect x="54" y="152" width="488" height="86" rx="8" fill="#1b212c" stroke="#2e3748" stroke-width="1" />
+  <text x="68" y="172" class="mono" fill="#9aa7bc" font-size="11">Chunk 1 (Chars 0–500)</text>
+  <text x="68" y="192" class="mono" fill="#f5f7fa" font-size="11.5">| Specification         | Value        | Unit   |</text>
+  <text x="68" y="210" class="mono" fill="#d4dae4" font-size="11.5">| GPU Architecture      | Hopper GH100 | —      |</text>
+  <text x="68" y="228" class="mono" fill="#d4dae4" font-size="11.5">| Tensor FP8 (Dense)    | 1,979        | TFLOPS |</text>
+
+  <!-- Sever Line -->
+  <line x1="54" y1="252" x2="542" y2="252" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 4" />
+  <rect x="192" y="241" width="212" height="22" rx="4" fill="#7f1d1d" />
+  <text x="298" y="256" text-anchor="middle" class="mono" fill="#fecaca" font-size="11" font-weight="700">✂ 500-CHAR ARBITRARY CUT</text>
+
+  <!-- Chunk 2 -->
+  <rect x="54" y="268" width="488" height="72" rx="8" fill="#1b212c" stroke="#ef4444" stroke-width="1.2" />
+  <text x="68" y="288" class="mono" fill="#fca5a5" font-size="11">Chunk 2 (Chars 450–950) — Headers &amp; Title Stripped</text>
+  <text x="68" y="308" class="mono" fill="#fca5a5" font-size="11.5">| HBM3 Memory Bandwidth | 3,900        | GB/s   |</text>
+  <text x="68" y="326" class="mono" fill="#fca5a5" font-size="11.5">| Total Board Power TDP | 400          | Watts  |</text>
+
+  <!-- Arrow down -->
+  <line x1="298" y1="340" x2="298" y2="366" stroke="#ef4444" stroke-width="2" />
+  <polygon points="292,364 304,364 298,373" fill="#ef4444" />
+
+  <!-- Single Dense Box -->
+  <rect x="54" y="376" width="488" height="44" rx="8" fill="#1b212c" stroke="#2e3748" stroke-width="1" />
+  <text x="298" y="396" text-anchor="middle" class="sans" fill="#f5f7fa" font-size="13" font-weight="600">Dense Bi-Encoder Cosine Similarity Only</text>
+  <text x="298" y="413" text-anchor="middle" class="mono" fill="#9aa7bc" font-size="11">Compresses chunk into 1 vector · Blind to exact SKUs &amp; severed cells</text>
+
+  <!-- Failure Outcome -->
+  <rect x="54" y="432" width="488" height="40" rx="8" fill="#3a1115" stroke="#dc2626" stroke-width="1" />
+  <text x="298" y="457" text-anchor="middle" class="mono" fill="#fecaca" font-size="12.5" font-weight="700">
+    Result: TechQA 22.0% Recall@5 · 0.152 MRR (Distractor Collapse)
+  </text>
+
+  <!-- ==================== RIGHT PANEL: PHASE B (SPECRAG) ==================== -->
+  <rect x="598" y="96" width="528" height="394" rx="12" fill="#161b24" stroke="#f5b82e" stroke-width="1.5" />
+  <rect x="598" y="96" width="528" height="40" rx="12" fill="#252014" />
+  <rect x="598" y="124" width="528" height="12" fill="#252014" />
+  <text x="618" y="121" class="mono" fill="#f5b82e" font-size="13" font-weight="700">PHASE B · SPECRAG (STRUCTURE-AWARE HYBRID + RERANK)</text>
+
+  <!-- Atomic Table Chunk -->
+  <rect x="618" y="152" width="488" height="128" rx="8" fill="#1b212c" stroke="#f5b82e" stroke-width="1.2" stroke-opacity="0.7" />
+  <text x="632" y="172" class="mono" fill="#f5b82e" font-size="11" font-weight="700">Atomic Table Chunk (Intact) · [Breadcrumb] Overview &gt; Specs</text>
+  <text x="632" y="190" class="mono" fill="#d4dae4" font-size="11">Table 1. NVIDIA H100 NVL Product Specifications</text>
+  <text x="632" y="210" class="mono" fill="#f5f7fa" font-size="11.5">| Specification         | Value        | Unit   |</text>
+  <text x="632" y="228" class="mono" fill="#d4dae4" font-size="11.5">| GPU Architecture      | Hopper GH100 | —      |</text>
+  <text x="632" y="246" class="mono" fill="#d4dae4" font-size="11.5">| HBM3 Memory Bandwidth | 3,900        | GB/s   |</text>
+  <text x="632" y="264" class="mono" fill="#6ee7b7" font-size="11.5">| Total Board Power TDP | 400          | Watts  |</text>
+
+  <!-- Split arrows -->
+  <line x1="740" y1="280" x2="740" y2="304" stroke="#38bdf8" stroke-width="2" />
+  <polygon points="734,302 746,302 740,310" fill="#38bdf8" />
+  <line x1="984" y1="280" x2="984" y2="304" stroke="#2dd4bf" stroke-width="2" />
+  <polygon points="978,302 990,302 984,310" fill="#2dd4bf" />
+
+  <!-- Dual Retrievers -->
+  <rect x="618" y="312" width="234" height="46" rx="8" fill="#1b212c" stroke="#38bdf8" stroke-width="1.2" />
+  <text x="735" y="332" text-anchor="middle" class="sans" fill="#f5f7fa" font-size="13" font-weight="700">BM25 Sparse (Top-20)</text>
+  <text x="735" y="349" text-anchor="middle" class="mono" fill="#7dd3fc" font-size="10.5">Exact SKUs, hex, units</text>
+
+  <rect x="872" y="312" width="234" height="46" rx="8" fill="#1b212c" stroke="#2dd4bf" stroke-width="1.2" />
+  <text x="989" y="332" text-anchor="middle" class="sans" fill="#f5f7fa" font-size="13" font-weight="700">Qdrant Dense (Top-20)</text>
+  <text x="989" y="349" text-anchor="middle" class="mono" fill="#5eead4" font-size="10.5">bge-small-en-v1.5 (384d)</text>
+
+  <!-- RRF + Cross-Encoder -->
+  <line x1="862" y1="358" x2="862" y2="372" stroke="#f5b82e" stroke-width="2" />
+  <rect x="618" y="374" width="488" height="46" rx="8" fill="#1b212c" stroke="#f5b82e" stroke-width="1.2" stroke-opacity="0.7" />
+  <text x="862" y="394" text-anchor="middle" class="sans" fill="#f5f7fa" font-size="13" font-weight="700">Reciprocal Rank Fusion (k₀=60) → Cross-Encoder (bge-reranker-base)</text>
+  <text x="862" y="411" text-anchor="middle" class="mono" fill="#f5b82e" font-size="10.5">12-layer joint attention promotes exact table chunk to Rank #1</text>
+
+  <!-- Success Outcome -->
+  <rect x="618" y="432" width="488" height="40" rx="8" fill="#0d291f" stroke="#34d399" stroke-width="1.2" />
+  <text x="862" y="457" text-anchor="middle" class="mono" fill="#a7f3d0" font-size="12.5" font-weight="700">
+    Result: TechQA 94.0% Recall@5 (+72%) · FinQA &amp; TAT-DQA 1.000 MRR
+  </text>
+
+  <!-- Brand Mark -->
+  <text x="1126" y="505" text-anchor="end" class="mono" fill="#9aa7bc" font-size="10.5" opacity="0.65">genai-pro.com</text>
+</svg>
