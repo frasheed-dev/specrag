@@ -48,8 +48,10 @@ htmlcov/
 .cache/
 hf_cache/
 
-# Local walkthrough notes (unpublished drafts)
+# Local walkthrough notes & rendered videos (never commit to GitHub)
 WALKTHROUGH/
+VIDEO/
+notebooks/Benchmark_SpecRAG_vs_BestRAG.ipynb
 
 # OS
 .DS_Store
