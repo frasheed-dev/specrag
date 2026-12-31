@@ -1,0 +1,2191 @@
+{
+  "run_utc": "2026-12-31T16:00:25.078371+00:00",
+  "hardware": "Intel64 Family 6 Model 60 Stepping 3, GenuineIntel",
+  "source": "local",
+  "suites": [
+    {
+      "dataset": "t2",
+      "source": "local",
+      "total_documents": 1,
+      "total_chunks": 6,
+      "naive_total_chunks": 4,
+      "total_queries": 20,
+      "config": {
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "reranker_model": "BAAI/bge-reranker-base",
+        "naive_chunk_chars": 500,
+        "naive_chunk_overlap": 50,
+        "struct_max_prose_chars": 1200,
+        "rrf_k": 60,
+        "candidate_pool_size": 20,
+        "top_k": 5
+      },
+      "naive": {
+        "hit_rate_at_5": 1.0,
+        "mrr": 1.0,
+        "avg_latency_ms": 43.20464001502842
+      },
+      "hybrid_rrf": {
+        "hit_rate_at_5": 1.0,
+        "mrr": 1.0,
+        "avg_latency_ms": 53.70563499163836
+      },
+      "hybrid": {
+        "hit_rate_at_5": 1.0,
+        "mrr": 1.0,
+        "avg_latency_ms": 16809.581319976132
+      },
+      "rerank_delta": {
+        "recall_at_5_delta_pct": 0.0,
+        "mrr_delta": 0.0
+      },
+      "naive_recall_at_5": 100.0,
+      "naive_mrr": 1.0,
+      "naive_latency_ms": 43.20464001502842,
+      "hybrid_rrf_recall_at_5": 100.0,
+      "hybrid_rrf_mrr": 1.0,
+      "hybrid_rrf_latency_ms": 53.70563499163836,
+      "hybrid_recall_at_5": 100.0,
+      "hybrid_mrr": 1.0,
+      "hybrid_latency_ms": 16809.581319976132,
+      "details": {
+        "naive": {
+          "hits": 20,
+          "mrr_sum": 20.0,
+          "latencies": [
+            38.17189997062087,
+            124.06349997036159,
+            44.43640005774796,
+            37.95180004090071,
+            30.04629979841411,
+            37.572499830275774,
+            32.84900006838143,
+            45.56240001693368,
+            40.52859987132251,
+            49.070100067183375,
+            41.789700044319034,
+            29.02909996919334,
+            38.22770016267896,
+            44.004400027915835,
+            32.96400001272559,
+            40.016200160607696,
+            38.00050006248057,
+            48.12639998272061,
+            34.578500082716346,
+            37.10380010306835
+          ],
+          "per_query": [
+            {
+              "id": "t2_01_cloud_rev_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 38.17,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_naive_0001",
+                "t2_ragbench_corpus.md_naive_0000",
+                "t2_ragbench_corpus.md_naive_0002",
+                "nvidia_h100_nvl_datasheet.md_naive_0001",
+                "nvidia_h100_nvl_datasheet.md_naive_0009"
+              ]
+            },
+            {
+              "id": "t2_02_cloud_margin_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 124.06,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_naive_0001",
+                "t2_ragbench_corpus.md_naive_0000",
+                "t2_ragbench_corpus.md_naive_0002",
+                "nvidia_h100_nvl_datasheet.md_naive_0000",
+                "nvidia_h100_nvl_datasheet.md_naive_0067"
+              ]
+            },
+            {
+              "id": "t2_03_services_rev_2022",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 44.44,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_naive_0000",
+                "t2_ragbench_corpus.md_naive_0001",
+                "t2_ragbench_corpus.md_naive_0002",
+                "nvidia_h100_nvl_datasheet.md_naive_0009",
+                "nvidia_h100_nvl_datasheet.md_naive_0000"
+              ]
+            },
+            {
+              "id": "t2_04_total_rev_2021",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 37.95,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_naive_0000",
+                "t2_ragbench_corpus.md_naive_0001",
+                "t2_ragbench_corpus.md_naive_0002",
+                "nvidia_h100_nvl_datasheet.md_naive_0066",
+                "t2_ragbench_corpus.md_naive_0003"
+              ]
+            },
+            {
+              "id": "t2_05_total_margin_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 30.05,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_naive_0000",
+                "t2_ragbench_corpus.md_naive_0002",
+                "t2_ragbench_corpus.md_naive_0001",
+                "germany_work_rulebook.md_naive_0005",
+                "t2_ragbench_corpus.md_naive_0003"
+              ]
+            },
+            {
+              "id": "t2_06_msft_cloud_2024",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 37.57,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_naive_0001",
+                "t2_ragbench_corpus.md_naive_0002",
+                "t2_ragbench_corpus.md_naive_0000",
+                "nvidia_h100_nvl_datasheet.md_naive_0067",
+                "nvidia_h100_nvl_datasheet.md_naive_0009"
+              ]
+            },
+            {
+              "id": "t2_07_azure_growth_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 32.85,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_naive_0001",
+                "t2_ragbench_corpus.md_naive_0002",
+                "t2_ragbench_corpus.md_naive_0000",
+                "nvidia_h100_nvl_datasheet.md_naive_0016",
+                "t2_ragbench_corpus.md_naive_0003"
+              ]
+            },
+            {
+              "id": "t2_08_msft_rpo_2024",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 45.56,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_naive_0001",
+                "t2_ragbench_corpus.md_naive_0002",
+                "t2_ragbench_corpus.md_naive_0000",
+                "nvidia_h100_nvl_datasheet.md_naive_0067",
+                "nvidia_h100_nvl_datasheet.md_naive_0070"
+              ]
+            },
+            {
+              "id": "t2_09_cloud_gross_margin_2022",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 40.53,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_naive_0001",
+                "t2_ragbench_corpus.md_naive_0002",
+                "t2_ragbench_corpus.md_naive_0000",
+                "t2_ragbench_corpus.md_naive_0003",
+                "nvidia_h100_nvl_datasheet.md_naive_0067"
+              ]
+            },
+            {
+              "id": "t2_10_tsmc_capex_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 49.07,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_naive_0002",
+                "t2_ragbench_corpus.md_naive_0001",
+                "t2_ragbench_corpus.md_naive_0003",
+                "t2_ragbench_corpus.md_naive_0000",
+                "nvidia_h100_nvl_datasheet.md_naive_0009"
+              ]
+            },
+            {
+              "id": "t2_11_intel_foundry_2024",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 41.79,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_naive_0002",
+                "t2_ragbench_corpus.md_naive_0003",
+                "nvidia_h100_nvl_datasheet.md_naive_0023",
+                "nvidia_h100_nvl_datasheet.md_naive_0000",
+                "nvidia_h100_nvl_datasheet.md_naive_0004"
+              ]
+            },
+            {
+              "id": "t2_12_samsung_node_focus",
+              "type": "exact_sku",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 29.03,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_naive_0003",
+                "t2_ragbench_corpus.md_naive_0002",
+                "nvidia_h100_nvl_datasheet.md_naive_0026",
+                "nvidia_h100_nvl_datasheet.md_naive_0023",
+                "nvidia_h100_nvl_datasheet.md_naive_0056"
+              ]
+            },
+            {
+              "id": "t2_13_tsmc_node_focus",
+              "type": "exact_sku",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 38.23,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_naive_0003",
+                "t2_ragbench_corpus.md_naive_0002",
+                "riscv_unprivileged_isa.md_naive_0001",
+                "nvidia_h100_nvl_datasheet.md_naive_0011",
+                "nvidia_h100_nvl_datasheet.md_naive_0004"
+              ]
+            },
+            {
+              "id": "t2_14_asml_high_na",
+              "type": "exact_sku",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 44.0,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_naive_0003",
+                "nvidia_h100_nvl_datasheet.md_naive_0016",
+                "t2_ragbench_corpus.md_naive_0002",
+                "nvidia_h100_nvl_datasheet.md_naive_0013",
+                "nvidia_h100_nvl_datasheet.md_naive_0026"
+              ]
+            },
+            {
+              "id": "t2_15_intel_capex_2022",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 32.96,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_naive_0002",
+                "t2_ragbench_corpus.md_naive_0003",
+                "t2_ragbench_corpus.md_naive_0000",
+                "t2_ragbench_corpus.md_naive_0001",
+                "nvidia_h100_nvl_datasheet.md_naive_0023"
+              ]
+            },
+            {
+              "id": "t2_16_samsung_capex_2022",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 40.02,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_naive_0002",
+                "t2_ragbench_corpus.md_naive_0003",
+                "t2_ragbench_corpus.md_naive_0000",
+                "t2_ragbench_corpus.md_naive_0001",
+                "nvidia_h100_nvl_datasheet.md_naive_0067"
+              ]
+            },
+            {
+              "id": "t2_17_azure_growth_2024",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 38.0,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_naive_0001",
+                "t2_ragbench_corpus.md_naive_0002",
+                "t2_ragbench_corpus.md_naive_0000",
+                "t2_ragbench_corpus.md_naive_0003",
+                "nvidia_h100_nvl_datasheet.md_naive_0016"
+              ]
+            },
+            {
+              "id": "t2_18_other_bets_rev_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 48.13,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_naive_0000",
+                "t2_ragbench_corpus.md_naive_0001",
+                "t2_ragbench_corpus.md_naive_0002",
+                "nvidia_h100_nvl_datasheet.md_naive_0066",
+                "t2_ragbench_corpus.md_naive_0003"
+              ]
+            },
+            {
+              "id": "t2_19_cloud_gross_margin_2024",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 34.58,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_naive_0001",
+                "t2_ragbench_corpus.md_naive_0002",
+                "t2_ragbench_corpus.md_naive_0000",
+                "nvidia_h100_nvl_datasheet.md_naive_0067",
+                "t2_ragbench_corpus.md_naive_0003"
+              ]
+            },
+            {
+              "id": "t2_20_asml_bookings_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 37.1,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_naive_0002",
+                "t2_ragbench_corpus.md_naive_0001",
+                "t2_ragbench_corpus.md_naive_0003",
+                "nvidia_h100_nvl_datasheet.md_naive_0009",
+                "t2_ragbench_corpus.md_naive_0000"
+              ]
+            }
+          ]
+        },
+        "hybrid_rrf": {
+          "hits": 20,
+          "mrr_sum": 20.0,
+          "latencies": [
+            42.38190012983978,
+            57.47190001420677,
+            47.21099999733269,
+            68.09770013205707,
+            37.386100040748715,
+            35.89629987254739,
+            31.66470001451671,
+            42.10969991981983,
+            47.94820002280176,
+            42.90920007042587,
+            43.9665000885725,
+            34.76490010507405,
+            37.4932000413537,
+            38.137299939990044,
+            35.28429986909032,
+            34.73909990862012,
+            41.984699899330735,
+            49.17559982277453,
+            264.94150003418326,
+            40.548899909481406
+          ],
+          "per_query": [
+            {
+              "id": "t2_01_cloud_rev_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 42.38,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_struct_0000",
+                "t2_ragbench_corpus.md_struct_0002",
+                "t2_ragbench_corpus.md_table_0005"
+              ]
+            },
+            {
+              "id": "t2_02_cloud_margin_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 57.47,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_struct_0000",
+                "t2_ragbench_corpus.md_struct_0002",
+                "t2_ragbench_corpus.md_table_0005"
+              ]
+            },
+            {
+              "id": "t2_03_services_rev_2022",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 47.21,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_struct_0000",
+                "t2_ragbench_corpus.md_struct_0002",
+                "t2_ragbench_corpus.md_table_0005"
+              ]
+            },
+            {
+              "id": "t2_04_total_rev_2021",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 68.1,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_struct_0000",
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0002"
+              ]
+            },
+            {
+              "id": "t2_05_total_margin_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 37.39,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_struct_0000",
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0002"
+              ]
+            },
+            {
+              "id": "t2_06_msft_cloud_2024",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 35.9,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_struct_0002",
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0004"
+              ]
+            },
+            {
+              "id": "t2_07_azure_growth_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 31.66,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_struct_0002",
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0004"
+              ]
+            },
+            {
+              "id": "t2_08_msft_rpo_2024",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 42.11,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_struct_0002",
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "t2_09_cloud_gross_margin_2022",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 47.95,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_struct_0002",
+                "t2_ragbench_corpus.md_struct_0000",
+                "t2_ragbench_corpus.md_table_0005"
+              ]
+            },
+            {
+              "id": "t2_10_tsmc_capex_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 42.91,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0004",
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "t2_11_intel_foundry_2024",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 43.97,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0004",
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_table_0001",
+                "nvidia_h100_nvl_datasheet.md_table_0002"
+              ]
+            },
+            {
+              "id": "t2_12_samsung_node_focus",
+              "type": "exact_sku",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 34.76,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0004",
+                "nvidia_h100_nvl_datasheet.md_table_0048",
+                "nvidia_h100_nvl_datasheet.md_table_0035",
+                "t2_ragbench_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "t2_13_tsmc_node_focus",
+              "type": "exact_sku",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 37.49,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0002",
+                "t2_ragbench_corpus.md_struct_0004",
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "t2_14_asml_high_na",
+              "type": "exact_sku",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 38.14,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0005",
+                "nvidia_h100_nvl_datasheet.md_struct_0057",
+                "t2_ragbench_corpus.md_table_0001",
+                "nvidia_h100_nvl_datasheet.md_table_0017",
+                "t2_ragbench_corpus.md_table_0003"
+              ]
+            },
+            {
+              "id": "t2_15_intel_capex_2022",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 35.28,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0004",
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "t2_16_samsung_capex_2022",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 34.74,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0004",
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "t2_17_azure_growth_2024",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 41.98,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_struct_0002",
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_struct_0004"
+              ]
+            },
+            {
+              "id": "t2_18_other_bets_rev_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 49.18,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_struct_0000",
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0004"
+              ]
+            },
+            {
+              "id": "t2_19_cloud_gross_margin_2024",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 264.94,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_struct_0002",
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "t2_20_asml_bookings_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 40.55,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_struct_0004",
+                "t2_ragbench_corpus.md_struct_0002"
+              ]
+            }
+          ]
+        },
+        "hybrid": {
+          "hits": 20,
+          "mrr_sum": 20.0,
+          "latencies": [
+            25341.474500251934,
+            17684.728699969128,
+            16996.98229995556,
+            15120.263100136071,
+            13608.63499995321,
+            14596.75719984807,
+            15217.27650007233,
+            16650.359799852595,
+            16496.11150007695,
+            18446.031300118193,
+            17398.354600183666,
+            13302.655600011349,
+            20124.957900028676,
+            18266.117499908432,
+            17469.552899710834,
+            15858.810699777678,
+            15900.339199928567,
+            16336.804399965331,
+            15006.117400014773,
+            16369.296299759299
+          ],
+          "per_query": [
+            {
+              "id": "t2_01_cloud_rev_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 25341.47,
+              "rerank_only_ms": 25299.09,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_struct_0002",
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0004"
+              ]
+            },
+            {
+              "id": "t2_02_cloud_margin_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 17684.73,
+              "rerank_only_ms": 17627.26,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_table_0003",
+                "nvidia_h100_nvl_datasheet.md_table_0022",
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "t2_03_services_rev_2022",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 16996.98,
+              "rerank_only_ms": 16949.77,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_struct_0004",
+                "t2_ragbench_corpus.md_table_0005",
+                "nvidia_h100_nvl_datasheet.md_struct_0058"
+              ]
+            },
+            {
+              "id": "t2_04_total_rev_2021",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 15120.26,
+              "rerank_only_ms": 15052.17,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_struct_0000",
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0004",
+                "t2_ragbench_corpus.md_table_0003"
+              ]
+            },
+            {
+              "id": "t2_05_total_margin_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 13608.63,
+              "rerank_only_ms": 13571.25,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_struct_0000",
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_struct_0004",
+                "nvidia_h100_nvl_datasheet.md_struct_0058"
+              ]
+            },
+            {
+              "id": "t2_06_msft_cloud_2024",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 14596.76,
+              "rerank_only_ms": 14560.86,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_struct_0002",
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_table_0001",
+                "nvidia_h100_nvl_datasheet.md_struct_0066"
+              ]
+            },
+            {
+              "id": "t2_07_azure_growth_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 15217.28,
+              "rerank_only_ms": 15185.61,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_struct_0002",
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_struct_0004",
+                "t2_ragbench_corpus.md_table_0005"
+              ]
+            },
+            {
+              "id": "t2_08_msft_rpo_2024",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 16650.36,
+              "rerank_only_ms": 16608.25,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0003",
+                "nvidia_h100_nvl_datasheet.md_struct_0066",
+                "t2_ragbench_corpus.md_table_0005",
+                "nvidia_h100_nvl_datasheet.md_table_0002",
+                "t2_ragbench_corpus.md_table_0001"
+              ]
+            },
+            {
+              "id": "t2_09_cloud_gross_margin_2022",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 16496.11,
+              "rerank_only_ms": 16448.16,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_table_0001",
+                "nvidia_h100_nvl_datasheet.md_struct_0058",
+                "nvidia_h100_nvl_datasheet.md_struct_0057",
+                "t2_ragbench_corpus.md_struct_0004"
+              ]
+            },
+            {
+              "id": "t2_10_tsmc_capex_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 18446.03,
+              "rerank_only_ms": 18403.12,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0004",
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "t2_11_intel_foundry_2024",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 17398.35,
+              "rerank_only_ms": 17354.39,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0004",
+                "nvidia_h100_nvl_datasheet.md_table_0002",
+                "t2_ragbench_corpus.md_table_0003",
+                "nvidia_h100_nvl_datasheet.md_struct_0000"
+              ]
+            },
+            {
+              "id": "t2_12_samsung_node_focus",
+              "type": "exact_sku",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 13302.66,
+              "rerank_only_ms": 13267.89,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0004",
+                "nvidia_h100_nvl_datasheet.md_struct_0058",
+                "nvidia_h100_nvl_datasheet.md_table_0013",
+                "nvidia_h100_nvl_datasheet.md_table_0019"
+              ]
+            },
+            {
+              "id": "t2_13_tsmc_node_focus",
+              "type": "exact_sku",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 20124.96,
+              "rerank_only_ms": 20087.46,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0005",
+                "nvidia_h100_nvl_datasheet.md_struct_0058",
+                "nvidia_h100_nvl_datasheet.md_struct_0057",
+                "nvidia_h100_nvl_datasheet.md_table_0004",
+                "nvidia_h100_nvl_datasheet.md_table_0002"
+              ]
+            },
+            {
+              "id": "t2_14_asml_high_na",
+              "type": "exact_sku",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 18266.12,
+              "rerank_only_ms": 18227.98,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0005",
+                "nvidia_h100_nvl_datasheet.md_struct_0057",
+                "nvidia_h100_nvl_datasheet.md_struct_0058",
+                "t2_ragbench_corpus.md_struct_0000",
+                "t2_ragbench_corpus.md_table_0003"
+              ]
+            },
+            {
+              "id": "t2_15_intel_capex_2022",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 17469.55,
+              "rerank_only_ms": 17434.27,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0004",
+                "nvidia_h100_nvl_datasheet.md_struct_0057",
+                "nvidia_h100_nvl_datasheet.md_struct_0061",
+                "nvidia_h100_nvl_datasheet.md_struct_0058"
+              ]
+            },
+            {
+              "id": "t2_16_samsung_capex_2022",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 15858.81,
+              "rerank_only_ms": 15824.07,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0004",
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "t2_17_azure_growth_2024",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 15900.34,
+              "rerank_only_ms": 15858.35,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_struct_0002",
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_table_0005",
+                "nvidia_h100_nvl_datasheet.md_struct_0066"
+              ]
+            },
+            {
+              "id": "t2_18_other_bets_rev_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 16336.8,
+              "rerank_only_ms": 16287.63,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0001",
+                "t2_ragbench_corpus.md_struct_0000",
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_struct_0004",
+                "t2_ragbench_corpus.md_table_0005"
+              ]
+            },
+            {
+              "id": "t2_19_cloud_gross_margin_2024",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 15006.12,
+              "rerank_only_ms": 14741.18,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0003",
+                "t2_ragbench_corpus.md_table_0001",
+                "nvidia_h100_nvl_datasheet.md_table_0002",
+                "t2_ragbench_corpus.md_table_0005",
+                "nvidia_h100_nvl_datasheet.md_struct_0066"
+              ]
+            },
+            {
+              "id": "t2_20_asml_bookings_2023",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 16369.3,
+              "rerank_only_ms": 16328.75,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "t2_ragbench_corpus.md_table_0005",
+                "t2_ragbench_corpus.md_struct_0004",
+                "t2_ragbench_corpus.md_struct_0000",
+                "t2_ragbench_corpus.md_struct_0002",
+                "t2_ragbench_corpus.md_table_0001"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ibm",
+      "source": "local",
+      "total_documents": 1,
+      "total_chunks": 6,
+      "naive_total_chunks": 4,
+      "total_queries": 20,
+      "config": {
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "reranker_model": "BAAI/bge-reranker-base",
+        "naive_chunk_chars": 500,
+        "naive_chunk_overlap": 50,
+        "struct_max_prose_chars": 1200,
+        "rrf_k": 60,
+        "candidate_pool_size": 20,
+        "top_k": 5
+      },
+      "naive": {
+        "hit_rate_at_5": 1.0,
+        "mrr": 0.8875,
+        "avg_latency_ms": 46.81081501767039
+      },
+      "hybrid_rrf": {
+        "hit_rate_at_5": 1.0,
+        "mrr": 0.975,
+        "avg_latency_ms": 45.20254998933524
+      },
+      "hybrid": {
+        "hit_rate_at_5": 1.0,
+        "mrr": 0.8666666666666666,
+        "avg_latency_ms": 14343.907219963148
+      },
+      "rerank_delta": {
+        "recall_at_5_delta_pct": 0.0,
+        "mrr_delta": -0.1083
+      },
+      "naive_recall_at_5": 100.0,
+      "naive_mrr": 0.8875,
+      "naive_latency_ms": 46.81081501767039,
+      "hybrid_rrf_recall_at_5": 100.0,
+      "hybrid_rrf_mrr": 0.975,
+      "hybrid_rrf_latency_ms": 45.20254998933524,
+      "hybrid_recall_at_5": 100.0,
+      "hybrid_mrr": 0.8666666666666666,
+      "hybrid_latency_ms": 14343.907219963148,
+      "details": {
+        "naive": {
+          "hits": 20,
+          "mrr_sum": 17.75,
+          "latencies": [
+            41.540199890732765,
+            31.232699984684587,
+            119.25549991428852,
+            39.73080008290708,
+            37.059100111946464,
+            36.273199832066894,
+            36.20890015736222,
+            27.68199983984232,
+            48.926500137895346,
+            56.61200010217726,
+            29.74599995650351,
+            45.32049992121756,
+            41.53410019353032,
+            40.299100102856755,
+            43.04690007120371,
+            35.1156999822706,
+            31.90309996716678,
+            58.946100063622,
+            37.96510002575815,
+            97.81880001537502
+          ],
+          "per_query": [
+            {
+              "id": "ibm_01_power10_process",
+              "type": "exact_sku",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 41.54,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_naive_0000",
+                "ibm_techreport_corpus.md_naive_0001",
+                "ibm_techreport_corpus.md_naive_0002",
+                "ibm_techreport_corpus.md_naive_0003",
+                "nvidia_h100_nvl_datasheet.md_naive_0023"
+              ]
+            },
+            {
+              "id": "ibm_02_mma_engines",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 31.23,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_naive_0000",
+                "ibm_techreport_corpus.md_naive_0001",
+                "nvidia_h100_nvl_datasheet.md_naive_0026",
+                "nvidia_h100_nvl_datasheet.md_naive_0016",
+                "nvidia_h100_nvl_datasheet.md_naive_0017"
+              ]
+            },
+            {
+              "id": "ibm_03_l3_cache",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 119.26,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_naive_0001",
+                "ibm_techreport_corpus.md_naive_0000",
+                "ibm_techreport_corpus.md_naive_0002",
+                "ibm_techreport_corpus.md_naive_0003",
+                "nvidia_h100_nvl_datasheet.md_naive_0025"
+              ]
+            },
+            {
+              "id": "ibm_04_peak_mem_bw",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 39.73,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_naive_0001",
+                "ibm_techreport_corpus.md_naive_0002",
+                "ibm_techreport_corpus.md_naive_0000",
+                "nvidia_h100_nvl_datasheet.md_naive_0021",
+                "ibm_techreport_corpus.md_naive_0003"
+              ]
+            },
+            {
+              "id": "ibm_05_l2_cache_smt8",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 2,
+              "mrr": 0.5,
+              "latency_ms": 37.06,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_naive_0001",
+                "ibm_techreport_corpus.md_naive_0000",
+                "nvidia_h100_nvl_datasheet.md_naive_0029",
+                "ibm_techreport_corpus.md_naive_0002",
+                "nvidia_h100_nvl_datasheet.md_naive_0042"
+              ]
+            },
+            {
+              "id": "ibm_06_poweraxon_rate",
+              "type": "exact_sku",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 36.27,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_naive_0002",
+                "ibm_techreport_corpus.md_naive_0001",
+                "nvidia_h100_nvl_datasheet.md_naive_0042",
+                "nvidia_h100_nvl_datasheet.md_naive_0015",
+                "nvidia_h100_nvl_datasheet.md_naive_0026"
+              ]
+            },
+            {
+              "id": "ibm_07_poweraxon_bw",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 36.21,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_naive_0002",
+                "ibm_techreport_corpus.md_naive_0001",
+                "nvidia_h100_nvl_datasheet.md_naive_0042",
+                "nvidia_h100_nvl_datasheet.md_naive_0046",
+                "ibm_techreport_corpus.md_naive_0003"
+              ]
+            },
+            {
+              "id": "ibm_08_pcie_lanes",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 27.68,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_naive_0001",
+                "ibm_techreport_corpus.md_naive_0002",
+                "nvidia_h100_nvl_datasheet.md_naive_0051",
+                "nvidia_h100_nvl_datasheet.md_naive_0059",
+                "nvidia_h100_nvl_datasheet.md_naive_0050"
+              ]
+            },
+            {
+              "id": "ibm_09_pcie_bw",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 48.93,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_naive_0001",
+                "ibm_techreport_corpus.md_naive_0002",
+                "nvidia_h100_nvl_datasheet.md_naive_0021",
+                "nvidia_h100_nvl_datasheet.md_naive_0046",
+                "nvidia_h100_nvl_datasheet.md_naive_0015"
+              ]
+            },
+            {
+              "id": "ibm_10_omi_channels",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 56.61,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_naive_0001",
+                "ibm_techreport_corpus.md_naive_0002",
+                "nvidia_h100_nvl_datasheet.md_naive_0026",
+                "ibm_techreport_corpus.md_naive_0003",
+                "nvidia_h100_nvl_datasheet.md_naive_0028"
+              ]
+            },
+            {
+              "id": "ibm_11_omi_peak_bw",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 29.75,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_naive_0001",
+                "ibm_techreport_corpus.md_naive_0002",
+                "nvidia_h100_nvl_datasheet.md_naive_0046",
+                "nvidia_h100_nvl_datasheet.md_naive_0042",
+                "nvidia_h100_nvl_datasheet.md_naive_0041"
+              ]
+            },
+            {
+              "id": "ibm_12_aes_gcm_throughput",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 45.32,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_naive_0003",
+                "ibm_techreport_corpus.md_naive_0002",
+                "ibm_techreport_corpus.md_naive_0001",
+                "nvidia_h100_nvl_datasheet.md_naive_0026",
+                "nvidia_h100_nvl_datasheet.md_naive_0042"
+              ]
+            },
+            {
+              "id": "ibm_13_sha3_engines",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 4,
+              "mrr": 0.25,
+              "latency_ms": 41.53,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_naive_0001",
+                "ibm_techreport_corpus.md_naive_0002",
+                "ibm_techreport_corpus.md_naive_0000",
+                "ibm_techreport_corpus.md_naive_0003",
+                "nvidia_h100_nvl_datasheet.md_naive_0023"
+              ]
+            },
+            {
+              "id": "ibm_14_sha3_throughput",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 40.3,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_naive_0003",
+                "ibm_techreport_corpus.md_naive_0002",
+                "ibm_techreport_corpus.md_naive_0001",
+                "nvidia_h100_nvl_datasheet.md_naive_0026",
+                "nvidia_h100_nvl_datasheet.md_naive_0046"
+              ]
+            },
+            {
+              "id": "ibm_15_dilithium_rate",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 43.05,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_naive_0003",
+                "ibm_techreport_corpus.md_naive_0002",
+                "ibm_techreport_corpus.md_naive_0001",
+                "nvidia_h100_nvl_datasheet.md_naive_0026",
+                "nvidia_h100_nvl_datasheet.md_naive_0029"
+              ]
+            },
+            {
+              "id": "ibm_16_kyber_rate",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 2,
+              "mrr": 0.5,
+              "latency_ms": 35.12,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_naive_0002",
+                "ibm_techreport_corpus.md_naive_0003",
+                "ibm_techreport_corpus.md_naive_0001",
+                "ibm_techreport_corpus.md_naive_0000",
+                "nvidia_h100_nvl_datasheet.md_naive_0042"
+              ]
+            },
+            {
+              "id": "ibm_17_cores_smt4",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 2,
+              "mrr": 0.5,
+              "latency_ms": 31.9,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_naive_0001",
+                "ibm_techreport_corpus.md_naive_0000",
+                "ibm_techreport_corpus.md_naive_0002",
+                "ibm_techreport_corpus.md_naive_0003",
+                "nvidia_h100_nvl_datasheet.md_naive_0026"
+              ]
+            },
+            {
+              "id": "ibm_18_nvlink_c2c_bw",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 58.95,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_naive_0002",
+                "nvidia_h100_nvl_datasheet.md_naive_0046",
+                "ibm_techreport_corpus.md_naive_0001",
+                "nvidia_h100_nvl_datasheet.md_naive_0042",
+                "nvidia_h100_nvl_datasheet.md_naive_0011"
+              ]
+            },
+            {
+              "id": "ibm_19_nvlink_c2c_rate",
+              "type": "exact_sku",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 37.97,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_naive_0002",
+                "nvidia_h100_nvl_datasheet.md_naive_0046",
+                "nvidia_h100_nvl_datasheet.md_naive_0011",
+                "nvidia_h100_nvl_datasheet.md_naive_0026",
+                "nvidia_h100_nvl_datasheet.md_naive_0015"
+              ]
+            },
+            {
+              "id": "ibm_20_aes_engines_per_core",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 97.82,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_naive_0003",
+                "ibm_techreport_corpus.md_naive_0001",
+                "ibm_techreport_corpus.md_naive_0002",
+                "ibm_techreport_corpus.md_naive_0000",
+                "nvidia_h100_nvl_datasheet.md_naive_0038"
+              ]
+            }
+          ]
+        },
+        "hybrid_rrf": {
+          "hits": 20,
+          "mrr_sum": 19.5,
+          "latencies": [
+            38.53629995137453,
+            29.859100002795458,
+            50.18640006892383,
+            43.869800167158246,
+            34.85889988951385,
+            35.37169983610511,
+            40.709299966692924,
+            25.38580005057156,
+            52.249299827963114,
+            55.434699868783355,
+            41.21890012174845,
+            47.13770002126694,
+            33.4028999786824,
+            39.53660000115633,
+            43.01099991425872,
+            37.94230008497834,
+            38.44170016236603,
+            82.54370000213385,
+            40.203799959272146,
+            94.1510999109596
+          ],
+          "per_query": [
+            {
+              "id": "ibm_01_power10_process",
+              "type": "exact_sku",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 38.54,
+              "table_intact": false,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_struct_0000",
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_struct_0004",
+                "ibm_techreport_corpus.md_table_0003"
+              ]
+            },
+            {
+              "id": "ibm_02_mma_engines",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 29.86,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_struct_0004",
+                "ibm_techreport_corpus.md_struct_0002",
+                "nvidia_h100_nvl_datasheet.md_table_0035"
+              ]
+            },
+            {
+              "id": "ibm_03_l3_cache",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 50.19,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_struct_0000",
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_struct_0002"
+              ]
+            },
+            {
+              "id": "ibm_04_peak_mem_bw",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 2,
+              "mrr": 0.5,
+              "latency_ms": 43.87,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_struct_0000",
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_struct_0002"
+              ]
+            },
+            {
+              "id": "ibm_05_l2_cache_smt8",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 34.86,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_struct_0000",
+                "ibm_techreport_corpus.md_struct_0004"
+              ]
+            },
+            {
+              "id": "ibm_06_poweraxon_rate",
+              "type": "exact_sku",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 35.37,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "ibm_07_poweraxon_bw",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 40.71,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "ibm_08_pcie_lanes",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 25.39,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_table_0005",
+                "nvidia_h100_nvl_datasheet.md_struct_0053"
+              ]
+            },
+            {
+              "id": "ibm_09_pcie_bw",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 52.25,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_table_0001",
+                "nvidia_h100_nvl_datasheet.md_table_0039"
+              ]
+            },
+            {
+              "id": "ibm_10_omi_channels",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 55.43,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "ibm_11_omi_peak_bw",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 41.22,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "ibm_12_aes_gcm_throughput",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 47.14,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_struct_0004",
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "ibm_13_sha3_engines",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 33.4,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_struct_0004",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_table_0003"
+              ]
+            },
+            {
+              "id": "ibm_14_sha3_throughput",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 39.54,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_struct_0004",
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "ibm_15_dilithium_rate",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 43.01,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_struct_0004",
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "ibm_16_kyber_rate",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 37.94,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_struct_0004",
+                "ibm_techreport_corpus.md_struct_0002"
+              ]
+            },
+            {
+              "id": "ibm_17_cores_smt4",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 38.44,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "ibm_18_nvlink_c2c_bw",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 82.54,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_table_0005",
+                "nvidia_h100_nvl_datasheet.md_table_0039"
+              ]
+            },
+            {
+              "id": "ibm_19_nvlink_c2c_rate",
+              "type": "exact_sku",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 40.2,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_struct_0002",
+                "nvidia_h100_nvl_datasheet.md_table_0039",
+                "ibm_techreport_corpus.md_struct_0004"
+              ]
+            },
+            {
+              "id": "ibm_20_aes_engines_per_core",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 94.15,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_struct_0004",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_table_0003"
+              ]
+            }
+          ]
+        },
+        "hybrid": {
+          "hits": 20,
+          "mrr_sum": 17.333333333333332,
+          "latencies": [
+            28426.343199796975,
+            13429.1755000595,
+            13836.955399950966,
+            12342.668000143021,
+            12574.958099750802,
+            13159.011399839073,
+            12896.53529995121,
+            11756.534700049087,
+            18401.813899865374,
+            14323.938599787652,
+            15972.093099961057,
+            13737.069000024348,
+            12284.539199899882,
+            13695.425600046292,
+            13344.390699872747,
+            13695.616900222376,
+            12259.896100033075,
+            14306.656300090253,
+            13100.043199956417,
+            13334.480199962854
+          ],
+          "per_query": [
+            {
+              "id": "ibm_01_power10_process",
+              "type": "exact_sku",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 28426.34,
+              "rerank_only_ms": 28387.81,
+              "table_intact": false,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_struct_0000",
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_struct_0004",
+                "nvidia_h100_nvl_datasheet.md_table_0019"
+              ]
+            },
+            {
+              "id": "ibm_02_mma_engines",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 13429.18,
+              "rerank_only_ms": 13399.32,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_struct_0004",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_struct_0000",
+                "ibm_techreport_corpus.md_table_0005"
+              ]
+            },
+            {
+              "id": "ibm_03_l3_cache",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 13836.96,
+              "rerank_only_ms": 13786.77,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_struct_0000",
+                "nvidia_h100_nvl_datasheet.md_struct_0020",
+                "nvidia_h100_nvl_datasheet.md_table_0013",
+                "ibm_techreport_corpus.md_struct_0002"
+              ]
+            },
+            {
+              "id": "ibm_04_peak_mem_bw",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 12342.67,
+              "rerank_only_ms": 12298.8,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0001",
+                "nvidia_h100_nvl_datasheet.md_table_0016",
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_table_0005"
+              ]
+            },
+            {
+              "id": "ibm_05_l2_cache_smt8",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 12574.96,
+              "rerank_only_ms": 12540.1,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_struct_0004",
+                "ibm_techreport_corpus.md_struct_0000",
+                "nvidia_h100_nvl_datasheet.md_struct_0020"
+              ]
+            },
+            {
+              "id": "ibm_06_poweraxon_rate",
+              "type": "exact_sku",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 13159.01,
+              "rerank_only_ms": 13123.64,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_struct_0002",
+                "nvidia_h100_nvl_datasheet.md_table_0035",
+                "nvidia_h100_nvl_datasheet.md_table_0017",
+                "nvidia_h100_nvl_datasheet.md_table_0013"
+              ]
+            },
+            {
+              "id": "ibm_07_poweraxon_bw",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 12896.54,
+              "rerank_only_ms": 12855.83,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_table_0005",
+                "nvidia_h100_nvl_datasheet.md_table_0035"
+              ]
+            },
+            {
+              "id": "ibm_08_pcie_lanes",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 4,
+              "mrr": 0.25,
+              "latency_ms": 11756.53,
+              "rerank_only_ms": 11731.15,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "nvidia_h100_nvl_datasheet.md_table_0013",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_table_0003",
+                "nvidia_h100_nvl_datasheet.md_struct_0027"
+              ]
+            },
+            {
+              "id": "ibm_09_pcie_bw",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 18401.81,
+              "rerank_only_ms": 18349.56,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0003",
+                "nvidia_h100_nvl_datasheet.md_table_0013",
+                "ibm_techreport_corpus.md_struct_0002",
+                "nvidia_h100_nvl_datasheet.md_table_0015",
+                "nvidia_h100_nvl_datasheet.md_struct_0028"
+              ]
+            },
+            {
+              "id": "ibm_10_omi_channels",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 14323.94,
+              "rerank_only_ms": 14268.5,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_table_0001",
+                "nvidia_h100_nvl_datasheet.md_struct_0058",
+                "ibm_techreport_corpus.md_table_0005",
+                "nvidia_h100_nvl_datasheet.md_table_0017"
+              ]
+            },
+            {
+              "id": "ibm_11_omi_peak_bw",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 2,
+              "mrr": 0.5,
+              "latency_ms": 15972.09,
+              "rerank_only_ms": 15930.87,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_struct_0004",
+                "ibm_techreport_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "ibm_12_aes_gcm_throughput",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 13737.07,
+              "rerank_only_ms": 13689.93,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_table_0001",
+                "nvidia_h100_nvl_datasheet.md_table_0013",
+                "nvidia_h100_nvl_datasheet.md_struct_0020",
+                "ibm_techreport_corpus.md_table_0003"
+              ]
+            },
+            {
+              "id": "ibm_13_sha3_engines",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 4,
+              "mrr": 0.25,
+              "latency_ms": 12284.54,
+              "rerank_only_ms": 12251.14,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_struct_0004",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "ibm_14_sha3_throughput",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 13695.43,
+              "rerank_only_ms": 13655.89,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_table_0003",
+                "ibm_techreport_corpus.md_struct_0004",
+                "nvidia_h100_nvl_datasheet.md_table_0013"
+              ]
+            },
+            {
+              "id": "ibm_15_dilithium_rate",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 13344.39,
+              "rerank_only_ms": 13301.38,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_table_0003",
+                "riscv_unprivileged_isa.md_table_0002",
+                "ibm_techreport_corpus.md_struct_0004"
+              ]
+            },
+            {
+              "id": "ibm_16_kyber_rate",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 13695.62,
+              "rerank_only_ms": 13657.67,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_struct_0004",
+                "ibm_techreport_corpus.md_struct_0000"
+              ]
+            },
+            {
+              "id": "ibm_17_cores_smt4",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 12259.9,
+              "rerank_only_ms": 12221.45,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_table_0003",
+                "nvidia_h100_nvl_datasheet.md_struct_0043",
+                "nvidia_h100_nvl_datasheet.md_table_0017"
+              ]
+            },
+            {
+              "id": "ibm_18_nvlink_c2c_bw",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 14306.66,
+              "rerank_only_ms": 14224.11,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0003",
+                "nvidia_h100_nvl_datasheet.md_table_0039",
+                "ibm_techreport_corpus.md_table_0001",
+                "nvidia_h100_nvl_datasheet.md_table_0015",
+                "ibm_techreport_corpus.md_struct_0002"
+              ]
+            },
+            {
+              "id": "ibm_19_nvlink_c2c_rate",
+              "type": "exact_sku",
+              "hit": true,
+              "rank": 1,
+              "mrr": 1.0,
+              "latency_ms": 13100.04,
+              "rerank_only_ms": 13059.84,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0003",
+                "nvidia_h100_nvl_datasheet.md_struct_0037",
+                "nvidia_h100_nvl_datasheet.md_struct_0043",
+                "nvidia_h100_nvl_datasheet.md_table_0015",
+                "nvidia_h100_nvl_datasheet.md_table_0039"
+              ]
+            },
+            {
+              "id": "ibm_20_aes_engines_per_core",
+              "type": "table_lookup",
+              "hit": true,
+              "rank": 3,
+              "mrr": 0.3333333333333333,
+              "latency_ms": 13334.48,
+              "rerank_only_ms": 13240.33,
+              "table_intact": true,
+              "top_chunk_ids": [
+                "ibm_techreport_corpus.md_table_0001",
+                "ibm_techreport_corpus.md_struct_0004",
+                "ibm_techreport_corpus.md_table_0005",
+                "ibm_techreport_corpus.md_struct_0002",
+                "ibm_techreport_corpus.md_struct_0000"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

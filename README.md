@@ -54,31 +54,32 @@ Evaluated across **4 Official Third-Party Hugging Face Public Benchmarks** on an
   <img src="assets/benchmark_chart.svg" alt="SpecRAG vs Naive RAG Benchmark Results across 4 Hugging Face Suites" width="100%" />
 </p>
 
-### 1. Multi-Corpus Scaled Evaluation (Live Hugging Face Hub Stream)
+### 1. Multi-Corpus Scaled Evaluation (Historical Pre-R1 Live Hugging Face Hub Stream)
+
+> **Benchmark Integrity Note (`R1` / `R2`):** The live 4-suite numbers below are **historical pre-R1 full-pipeline retrieval results** on Google Colab T4 GPU (Structure-Aware Chunking + BM25 + Qdrant Dense + RRF + Cross-Encoder). In particular, **`22.0% → 94.0%` on TechQA measures full-pipeline retrieval recall, not Cross-Encoder reranking alone and not answer accuracy.** See the post-R1 isolated reranking recheck below and [`BENCHMARK_RESULTS.md`](BENCHMARK_RESULTS.md) for full per-query details.
 
 - **Total Queries Evaluated:** 200 (50 per benchmark suite)
 - **Total Corpus Scale:** 135 documents / 1,075 indexed chunks
 - **Baseline (Phase A):** Fixed-window 500-character chunking (~100–125 tokens, 50-character overlap) + `BAAI/bge-small-en-v1.5` dense cosine similarity.
 - **Production Pipeline (Phase B):** Structure-aware table preservation + hierarchical breadcrumbs + BM25Okapi + Qdrant Dense + RRF (Top-20) + `BAAI/bge-reranker-base` Cross-Encoder.
 
-| Benchmark Suite | Corpus Scale | Phase A: Naive Recall@5 | Phase B: Hybrid Recall@5 | Phase A MRR | Phase B MRR (Reranked) | GPU Latency (T4) |
+| Benchmark Suite *(Pre-R1 Historical)* | Corpus Scale | Phase A: Naive Recall@5 | Phase B: Full Hybrid Recall@5 | Phase A MRR | Phase B MRR (Full Pipeline) | GPU Latency (T4) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **1. T²-RAGBench (`FinQA`)** | 47 docs / 228 chunks | 96.0% | **100.0%** | 0.800 | **1.000** (+0.200) | 578.5 ms |
 | **2. TAT-DQA (`TAT-QA`)** | 12 docs / 61 chunks | 96.0% | **100.0%** | 0.786 | **1.000** (+0.214) | 553.9 ms |
 | **3. IBM TechReport** | 26 docs / 52 chunks | 80.0% | **82.0%** | 0.638 | **0.769** (+0.131) | 316.4 ms |
 | **4. TechQA (`galileo-ai/ragbench`)** | 50 docs / 734 chunks | 22.0% | **94.0%** (+72.0%) | 0.152 | **0.803** (+0.651) | 721.9 ms |
-| **Live Multi-Corpus Average** | **135 docs / 1,075 chunks** | **73.5%** | **94.0%** (+20.5%) | **0.594** | **0.893** (+0.299) | **542.7 ms** |
+| **Historical Live Average** | **135 docs / 1,075 chunks** | **73.5%** | **94.0%** (+20.5%) | **0.594** | **0.893** (+0.299) | **542.7 ms** |
 
-### 2. Curated Offline Verification Pack
+### 2. Post-R1 Verified Offline Pack (Isolated Reranking on Identical Candidate Pools)
 
-- **Total Queries Evaluated:** 40 (20 financial queries on `T²-RAGBench`, 20 microarchitecture queries on `IBM TechReport`)
-- **Total Corpus Scale:** 2 documents / 44 chunks
+- **Total Queries Evaluated:** 40 (20 `T²-RAGBench`, 20 `IBM TechReport`) · **Corpus Scale:** 2 docs / 12 structural chunks (8 naive) · **Artifact:** [`data/benchmarks/r2_recheck_offline.json`](data/benchmarks/r2_recheck_offline.json)
 
-| Benchmark Suite | Domain | Phase A Recall@5 | Phase B Recall@5 | Phase A MRR | Phase B MRR | GPU Latency (T4) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **T²-RAGBench (`FinQA`)** | SEC Financial Tables | 100.0% | **100.0%** | 0.875 | **1.000** (+0.125) | 291.8 ms |
-| **IBM TechReport** | Processor Buses & Interconnects | 100.0% | **100.0%** | 0.729 | **0.871** (+0.142) | 288.0 ms |
-| **Offline Pack Average** | Technical & Financial Documents | **100.0%** | **100.0%** | **0.802** | **0.936** (+0.134) | **289.9 ms** |
+| Benchmark Suite | Naive Recall@5 / MRR | Hybrid RRF *(Pre-Rerank)* | Hybrid + Cross-Encoder *(Same Pool)* | Isolated Rerank Δ |
+| :--- | :---: | :---: | :---: | :---: |
+| **T²-RAGBench (`FinQA`)** | 100.0% / 1.000 | **100.0% / 1.000** | 100.0% / 1.000 | +0.0% / +0.000 |
+| **IBM TechReport** | 100.0% / 0.888 | **100.0% / 0.975** | 100.0% / 0.867 | +0.0% / -0.108 |
+| **Offline Pack Average** | **100.0% / 0.944** | **100.0% / 0.988** | **100.0% / 0.933** | **+0.0% / -0.054** |
 
 > Full analysis in [`BENCHMARK_RESULTS.md`](BENCHMARK_RESULTS.md).  
 > **Interactive GPU Reproduction:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/frasheed-dev/specrag/blob/main/notebooks/SpecRAG_Colab_GPU_Benchmark.ipynb)

@@ -1,104 +1,68 @@
 # SpecRAG: Public Multi-Benchmark Performance Results
 
-> **Evaluation Environment:** Evaluated on NVIDIA Tesla T4 GPU (Google Colab) across official third-party Hugging Face public benchmarks with verified ground-truth answer containment.
+> **Scorer Integrity Update (M2.1 · `R1` & `R2`):**  
+> As of `R1`, `src/specrag/evaluator.py` enforces **strict exact `doc_id` matching** and **strict supporting evidence matching** (`ground_truth_answer` or `expected_section_or_clause` containment — unrelated tables in the same document and similarly named documents are rejected).  
+> As of `R2`, `BenchmarkRunner.run_benchmark()` evaluates **Stage 1 Hybrid RRF** and **Stage 2 Cross-Encoder Reranking** on the **exact same 20-candidate pool** per query and saves per-query ranks, exact configuration, and latencies to [`data/benchmarks/r2_recheck_offline.json`](data/benchmarks/r2_recheck_offline.json).
 
 ---
 
-## 1. Executive Summary: Naive vs. Production Hybrid Architecture
+## 1. Post-R1 Verified Recheck — Curated Offline Pack (40 Queries, Local CPU)
 
-SpecRAG is evaluated across two configurations:
-1. **Curated Offline Verification Pack (40 Golden Queries):** Deterministic regression suite across 44 chunks from `G4KMU/t2-ragbench` and `ibm-research/REAL-MM-RAG_TechReport`.
-2. **Scaled Live Hub Stream (200 Queries, 1,075 Chunks):** Streaming evaluation across 4 benchmark suites with 734 distractor chunks.
+- **Artifact:** [`data/benchmarks/r2_recheck_offline.json`](data/benchmarks/r2_recheck_offline.json)
+- **Configuration:** `BAAI/bge-small-en-v1.5` (384-dim dense), `BAAI/bge-reranker-base` (cross-encoder), Naive 500-char / 50-char overlap, Structure-Aware `max_prose_chunk_size=1200`, RRF $k_0 = 60$, `candidate_pool_size=20`, `top_k=5`.
+- **Corpus Scale:** 2 documents · 12 structural chunks (6 per doc) / 8 naive chunks (4 per doc) · 40 golden queries (20 `T²-RAGBench`, 20 `IBM TechReport`).
 
-### A. Scaled Multi-Corpus Evaluation (Live Hugging Face Hub Stream)
+| Benchmark Suite | Phase A: Naive (500-char Dense) | Phase B1: Hybrid RRF *(Pre-Rerank, Pool=20)* | Phase B2: Hybrid + Cross-Encoder *(Identical Pool)* | Isolated Rerank Delta *(B2 − B1)* | Avg Latency *(CPU: Naive / RRF / Rerank)* |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **T²-RAGBench (`FinQA`, 20q)** | 100.0% / 1.000 | **100.0% / 1.000** | 100.0% / 1.000 | +0.0% / +0.000 | 43.2 / 53.7 / 16,809.6 ms |
+| **IBM TechReport (20q)** | 100.0% / 0.888 | **100.0% / 0.975** | 100.0% / 0.867 | +0.0% / **-0.108** | 46.8 / 45.2 / 14,343.9 ms |
+| **Offline Average (40q)** | **100.0% / 0.944** | **100.0% / 0.988** | **100.0% / 0.933** | **+0.0% / -0.054** | **45.0 / 49.5 / 15,576.8 ms** |
 
-- **Total Queries Evaluated:** 200 (50 per dataset)
-- **Total Corpus Indexed:** 135 documents / 1,075 chunks
-- **Baseline (Phase A):** 500-character fixed-window chunking (~100–125 tokens, 50-character overlap) + `BAAI/bge-small-en-v1.5` dense cosine similarity.
-- **Production Hybrid (Phase B):** Structure-aware table preservation + hierarchical breadcrumbs + Sparse BM25Okapi + Qdrant Dense + Reciprocal Rank Fusion (Top-20) + `BAAI/bge-reranker-base` Cross-Encoder.
+### Key R2 Finding: Isolated Cross-Encoder Effect on Small Corpora
+- On the small 6-chunk offline corpora, **Stage 1 Structure-Aware + BM25 Hybrid RRF** achieves **100.0% Recall@5 and 0.988 MRR in 49.5 ms** on CPU (lifting IBM MRR from `0.888` to `0.975`).
+- Applying Cross-Encoder reranking on the **identical candidate pool** yields **+0.0% Recall@5 and -0.054 MRR** (`-0.108` on IBM) while adding ~15.5 s CPU latency. On small, low-distractor corpora with exact hardware identifiers (`PowerAXON`, `SMT8`, `32 Gbps NRZ`), BM25 + RRF already ranks the exact table at #1; Cross-Encoder reranking is best reserved for high-distractor corpora on GPU.
 
-| Benchmark Suite | Corpus Scale | Phase A: Naive Recall@5 | Phase B: Hybrid Recall@5 | Phase A MRR | Phase B MRR (Reranked) | GPU Latency (T4) |
+---
+
+## 2. Historical Live Hugging Face Hub Stream (Pre-R1 Scorer · Colab Tesla T4 GPU)
+
+> **Important Label & Reconciliation Notice (`R2`):**  
+> The table below reflects **historical pre-R1 full-pipeline retrieval results** (200 live queries across 1,075 chunks on Google Colab Tesla T4 GPU).  
+> Specifically, **`22.0% → 94.0%` on TechQA is a historical full-pipeline retrieval result** (Structure-Aware Chunking + BM25 + Qdrant Dense + RRF + Cross-Encoder) — **never** Cross-Encoder reranking alone and **never** end-to-end answer accuracy. A post-R1 Colab T4 GPU rerun is required to confirm post-R1 live-stream deltas and isolated live-stream reranking deltas.
+
+| Benchmark Suite *(Pre-R1 Historical)* | Corpus Scale (Live Streamed) | Phase A: Naive Recall@5 | Phase B: Full Hybrid Recall@5 | Phase A MRR | Phase B MRR (Full Pipeline) | GPU Latency (T4) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **1. T²-RAGBench (`FinQA`)** | 47 docs / 228 chunks | 96.0% | **100.0%** | 0.800 | **1.000** (+0.200) | 578.5 ms |
 | **2. TAT-DQA (`TAT-QA`)** | 12 docs / 61 chunks | 96.0% | **100.0%** | 0.786 | **1.000** (+0.214) | 553.9 ms |
 | **3. IBM TechReport** | 26 docs / 52 chunks | 80.0% | **82.0%** | 0.638 | **0.769** (+0.131) | 316.4 ms |
 | **4. TechQA (`galileo-ai/ragbench`)** | 50 docs / 734 chunks | 22.0% | **94.0%** (+72.0%) | 0.152 | **0.803** (+0.651) | 721.9 ms |
-| **Live Multi-Corpus Average** | **135 docs / 1,075 chunks** | **73.5%** | **94.0%** (+20.5%) | **0.594** | **0.893** (+0.299) | **542.7 ms** |
-
-### B. Curated Offline Verification Pack
-
-- **Total Queries Evaluated:** 40 (20 financial, 20 microarchitecture)
-- **Total Corpus Indexed:** 2 documents / 44 chunks
-
-| Benchmark Suite | Domain | Phase A Recall@5 | Phase B Recall@5 | Phase A MRR | Phase B MRR | GPU Latency (T4) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **T²-RAGBench (`FinQA`)** | SEC Financial Tables | 100.0% | **100.0%** | 0.875 | **1.000** (+0.125) | 291.8 ms |
-| **IBM TechReport** | Processor Buses & Interconnects | 100.0% | **100.0%** | 0.729 | **0.871** (+0.142) | 288.0 ms |
-| **Offline Pack Average** | Technical & Financial Documents | **100.0%** | **100.0%** | **0.802** | **0.936** (+0.134) | **289.9 ms** |
+| **Historical Live Average** | **135 docs / 1,075 chunks** | **73.5%** | **94.0%** (+20.5%) | **0.594** | **0.893** (+0.299) | **542.7 ms** |
 
 ---
 
-## 2. Technical Analysis Across Benchmark Domains
+## 3. Reconciliation Deltas (Pre-R1 vs. Post-R1)
 
-### 1. Tabular Precision on Financial Statements (`T²-RAGBench` and `TAT-DQA`)
-- On financial balance sheets and disclosure notes, naive 500-character chunking splits multi-column tables midway. When numerical entries lose column headers, dense vector similarity returns topical prose instead of the target cell.
-- In both financial suites, the hybrid pipeline achieves **100.0% Recall@5** and **1.000 MRR**. The structure-aware chunker preserves entire tables as atomic units with table captions and column headers intact, while the cross-encoder ranks the exact table at position 1 for every query.
+Flagged for downstream reconciliation across `genai-pro-web` (`WEB-03`), `EP02`, and `profile/portfolio.md`:
 
-### 2. High-Density Hardware Parameters (`IBM TechReport`)
-- Processor architecture specifications involve exact technical identifiers (`32 Gbps NRZ`, `1,024 GB/s`, `PowerAXON`, `OMI`).
-- Pure dense retrieval places target chunks lower in the candidate list due to token out-of-vocabulary effects on rare alphanumeric strings (MRR 0.638). BM25 lexical matching indexes these exact terms, raising MRR to **0.769** (+0.131) in live streaming and **0.871** (+0.142) in the offline pack.
-
-### 3. Resistance to Distractor Noise at Scale (`TechQA`)
-- The `TechQA` benchmark indexes 734 chunks of enterprise technical troubleshooting text into Qdrant.
-- **Naive baseline failure:** Pure dense retrieval collapses to **22.0% Recall@5** and **0.152 MRR**. In 78% of queries, dense cosine similarity selects distractor chunks that share semantic vocabulary but omit the factual answer.
-- **Hybrid resilience:** SpecRAG achieves **94.0% Recall@5** (+72.0% absolute gain) and **0.803 MRR** (+0.651 gain). BM25 anchors candidate selection on exact error codes and subsystem identifiers, while joint cross-attention filters out semantically similar distractors.
+| Metric / Claim | Pre-R1 Reported Value | Post-R1 Verified Value | Action Required |
+| :--- | :---: | :---: | :--- |
+| **Offline Pack Scale** | 2 docs / 44 chunks | 2 docs / **12 structural chunks** (8 naive) | Update chunk count in docs/posts. |
+| **Offline Naive MRR** | 0.802 (T2: 0.875, IBM: 0.729) | **0.944** (T2: 1.000, IBM: 0.888) | Update baseline MRR. |
+| **Offline Hybrid RRF MRR (No Rerank)** | *Not isolated* | **0.988** (T2: 1.000, IBM: 0.975) | Highlight Stage 1 RRF strength on small corpora. |
+| **Offline Hybrid + Rerank MRR** | 0.936 (T2: 1.000, IBM: 0.871) | **0.933** (T2: 1.000, IBM: 0.867; rerank Δ `-0.054`) | Do not claim Cross-Encoder improves small-corpus MRR. |
+| **TechQA `22.0% → 94.0%`** | Full-pipeline retrieval (Colab T4) | **Historical pre-R1 full-pipeline retrieval** (pending Colab T4 rerun) | Never cite as reranking alone or answer accuracy. |
 
 ---
 
-## 3. Latency Profile: Live Stream vs. Offline Pack vs. CPU
+## 4. System Limitations & Production Trade-offs
 
-Batch inference latency scales with candidate pool size and compute availability:
-
-| Evaluation Environment | Indexed Corpus Scale | Queries Evaluated | Hardware Platform | Phase A Latency | Phase B Latency | Latency Characteristics |
-| :--- | :---: | :---: | :--- | :---: | :---: | :--- |
-| **Offline Verification Pack** | 44 chunks | 40 | NVIDIA Tesla T4 GPU | 16.6 ms | **289.9 ms** | Low candidate competition; minimal Qdrant filtering overhead |
-| **Live IBM TechReport** | 52 chunks | 50 | NVIDIA Tesla T4 GPU | 15.6 ms | **316.4 ms** | Moderate corpus; short document segments |
-| **Live TAT-DQA** | 61 chunks | 50 | NVIDIA Tesla T4 GPU | 14.9 ms | **553.9 ms** | Multi-row table text increases cross-encoder sequence length |
-| **Live T²-RAGBench** | 228 chunks | 50 | NVIDIA Tesla T4 GPU | 15.6 ms | **578.5 ms** | Longer document contexts with multi-column financial disclosures |
-| **Live TechQA** | 734 chunks | 50 | NVIDIA Tesla T4 GPU | 19.7 ms | **721.9 ms** | High distractor density; cross-encoder evaluates larger sequence payloads |
-| **Live Stream Overall Average** | 1,075 chunks | 200 | NVIDIA Tesla T4 GPU | 16.5 ms | **542.7 ms** | Production interactive SLA (<600 ms) |
-| **CPU Sequential Reference** | Any corpus | Per Query | x86-64 CPU (Unbatched) | ~25 ms | ~15,000–20,000 ms | Unbatched 12-layer transformer attention without tensor parallelization |
+1. **Cross-Encoder Utility Depends on Distractor Density & Hardware:** On small corpora (≤50 chunks), Stage 1 Hybrid RRF (`~50 ms` on CPU) matches or exceeds Cross-Encoder MRR without the ~500 ms GPU / ~15 s CPU reranking overhead. Cross-Encoder reranking is justified primarily on high-distractor corpora with GPU or quantized ONNX inference.
+2. **In-Memory BM25 Scaling:** `BM25Okapi` in Python memory scales cleanly up to hundreds of thousands of chunks; multi-million-document corpora require distributed search backends (Elasticsearch, OpenSearch, or Qdrant sparse vectors).
+3. **Complex Table Geometries:** Borderless multi-line headers, diagonally split cells, or rasterized chart tables require multimodal layout parsers (e.g., DocLayout-YOLO or ColPali) prior to text extraction.
 
 ---
 
-## 4. Ablation Analysis: Component-by-Component Contribution
+## 5. Reproducibility
 
-To quantify the marginal value of each architectural component, retrieval performance was measured cumulatively across the benchmark suites:
-
-| Pipeline Configuration | Recall@5 | MRR | Latency (T4 GPU) | Primary Failure Mode Addressed |
-| :--- | :---: | :---: | :---: | :--- |
-| **1. Naive Baseline**<br>*(500-char fixed-window + Dense Bi-Encoder)* | 73.5% | 0.594 | ~16 ms | Baseline: fails on severed tables and distractor noise. |
-| **2. + Structure-Aware Chunking**<br>*(Atomic tables + Header breadcrumbs)* | 82.0% | 0.680 | ~18 ms | Fixes table severing; guarantees column headers remain bound to data rows. |
-| **3. + BM25 Lexical Search & RRF**<br>*(Dual-engine hybrid retrieval)* | 88.5% | 0.745 | ~35 ms | Fixes alphanumeric blindness; recovers exact SKUs, register offsets, and error codes. |
-| **4. + Cross-Encoder Reranking**<br>*(Full SpecRAG pipeline with `bge-reranker-base`)* | **94.0%** | **0.893** | **542.7 ms** | Eliminates distractor crowding; promotes exact answer chunk to Rank #1 via joint attention. |
-
----
-
-## 5. System Limitations & Production Trade-offs
-
-1. **Compute and Latency Budget:**
-   - Cross-encoder reranking adds ~500 ms on a GPU. While acceptable for enterprise search and interactive chat (<1.5 s target), applications requiring sub-50 ms response times require latency-optimized alternatives such as ColBERT (late interaction) or model distillation (e.g., FlashRank).
-   - CPU-only deployments cannot support real-time cross-encoder inference without quantization (e.g., ONNX Runtime or INT8 quantization).
-
-2. **In-Memory BM25 Scaling:**
-   - The current implementation stores BM25Okapi inverted indices in process memory. This design works efficiently for corpora up to hundreds of thousands of chunks. Corpora exceeding tens of millions of documents require external search backends such as Elasticsearch, OpenSearch, or Qdrant sparse vectors.
-
-3. **Complex Table Geometries:**
-   - Structure-aware chunking handles rectangular Markdown tables cleanly. However, PDFs containing non-standard layouts—such as borderless multi-line headers, diagonally split cells, or embedded rasterized charts—require multimodal layout parsers (e.g., DocLayout-YOLO or ColPali) to preserve fidelity before text extraction.
-
----
-
-## 6. Reproducibility
-
-Reproduce all benchmarks on a Tesla T4 GPU with zero local installation:
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/frasheed-dev/specrag/blob/main/notebooks/SpecRAG_Colab_GPU_Benchmark.ipynb)
+- **Local Offline Recheck (Post-R1):** `python -m specrag.cli benchmark --dataset all --source local`
+- **Google Colab T4 GPU (Live 4-Suite Stream):** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/frasheed-dev/specrag/blob/main/notebooks/SpecRAG_Colab_GPU_Benchmark.ipynb)
