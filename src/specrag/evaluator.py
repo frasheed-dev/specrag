@@ -152,9 +152,10 @@ class BenchmarkRunner:
     ) -> tuple[bool, float, bool]:
         """Check Hit@5, MRR, and whether full table was preserved.
 
-        A chunk is counted as an evidence hit if it is from the expected document AND
-        contains the verified ground-truth answer or target specification section/table.
-        This prevents empty preamble/disclaimer chunks from falsely inflating scores.
+        A chunk is counted as an evidence hit if and only if it matches the exact
+        target document ID AND contains either the verified ground-truth answer or
+        the target section/table heading. Unrelated tables in the same document and
+        similarly named documents are strictly rejected.
 
         Returns:
             tuple[hit_at_5, mrr, table_intact]
@@ -163,28 +164,37 @@ class BenchmarkRunner:
         mrr = 0.0
         table_intact = False
 
+        expected_doc_norm = expected_doc_id.strip().lower()
+        expected_sec_norm = expected_section.strip().lower() if expected_section else ""
         ans_clean = str(ground_truth_answer).strip().strip("[]'\"").lower()
 
         for rank, chunk in enumerate(retrieved_chunks[:5], start=1):
-            doc_match = expected_doc_id.lower() in chunk.doc_id.lower()
+            chunk_doc_norm = chunk.doc_id.strip().lower()
+            doc_match = bool(expected_doc_norm) and (chunk_doc_norm == expected_doc_norm)
+            if not doc_match:
+                continue
 
+            chunk_text_lower = chunk.text.lower()
             ans_match = (
-                (ans_clean in chunk.text.lower())
+                (ans_clean in chunk_text_lower)
                 if (ans_clean and len(ans_clean) >= 2)
                 else False
             )
 
             section_match = (
-                expected_section.lower() in chunk.text.lower()
-                or any(expected_section.lower() in b.lower() for b in chunk.section_breadcrumbs)
-            ) if expected_section else False
+                (
+                    expected_sec_norm in chunk_text_lower
+                    or any(expected_sec_norm in b.lower() for b in chunk.section_breadcrumbs)
+                )
+                if expected_sec_norm
+                else False
+            )
 
-            is_evidence_hit = doc_match and (ans_match or section_match or chunk.is_table)
+            is_evidence_hit = ans_match or section_match
 
             if is_evidence_hit:
-                if not hit_at_5:
-                    hit_at_5 = True
-                    mrr = 1.0 / rank
+                hit_at_5 = True
+                mrr = 1.0 / rank
                 if chunk.is_table:
                     table_intact = chunk.metadata.get("row_count", 0) > 1
                 break
@@ -227,6 +237,7 @@ class BenchmarkRunner:
 
         results = {
             "naive": {"hits": 0, "mrr_sum": 0.0, "latencies": [], "per_query": []},
+            "hybrid_rrf": {"hits": 0, "mrr_sum": 0.0, "latencies": [], "per_query": []},
             "hybrid": {"hits": 0, "mrr_sum": 0.0, "latencies": [], "per_query": []},
         }
 
@@ -250,6 +261,7 @@ class BenchmarkRunner:
                 naive_hit, naive_mrr, _ = self.evaluate_retrieval(
                     naive_chunks_ret, exp_doc, exp_sec, gt_ans
                 )
+                naive_rank = round(1.0 / naive_mrr) if naive_hit and naive_mrr > 0 else None
 
                 results["naive"]["hits"] += 1 if naive_hit else 0
                 results["naive"]["mrr_sum"] += naive_mrr
@@ -259,20 +271,49 @@ class BenchmarkRunner:
                         "id": qid,
                         "type": qtype,
                         "hit": naive_hit,
+                        "rank": naive_rank,
                         "mrr": naive_mrr,
-                        "latency_ms": t_naive,
+                        "latency_ms": round(t_naive, 2),
+                        "top_chunk_ids": [c.chunk_id for c in naive_chunks_ret[:5]],
                     }
                 )
 
-                # 2. Run Hybrid Pipeline
+                # 2A. Run Stage 1 Hybrid RRF (identical 20-candidate pool before reranking)
                 t0 = time.perf_counter()
                 fused_candidates = hybrid_retriever.retrieve(query, top_k=20)
+                t_rrf = (time.perf_counter() - t0) * 1000.0
+                rrf_chunks_ret = [c for c, _ in fused_candidates[:5]]
+                rrf_hit, rrf_mrr, rrf_table_intact = self.evaluate_retrieval(
+                    rrf_chunks_ret, exp_doc, exp_sec, gt_ans
+                )
+                rrf_rank = round(1.0 / rrf_mrr) if rrf_hit and rrf_mrr > 0 else None
+
+                results["hybrid_rrf"]["hits"] += 1 if rrf_hit else 0
+                results["hybrid_rrf"]["mrr_sum"] += rrf_mrr
+                results["hybrid_rrf"]["latencies"].append(t_rrf)
+                results["hybrid_rrf"]["per_query"].append(
+                    {
+                        "id": qid,
+                        "type": qtype,
+                        "hit": rrf_hit,
+                        "rank": rrf_rank,
+                        "mrr": rrf_mrr,
+                        "latency_ms": round(t_rrf, 2),
+                        "table_intact": rrf_table_intact,
+                        "top_chunk_ids": [c.chunk_id for c in rrf_chunks_ret[:5]],
+                    }
+                )
+
+                # 2B. Run Stage 2 Cross-Encoder Reranking on the EXACT SAME 20-candidate pool
+                t1 = time.perf_counter()
                 reranked_hits = reranker.rerank(query, [c for c, _ in fused_candidates], top_k=5)
-                t_hybrid = (time.perf_counter() - t0) * 1000.0
+                t_rerank = (time.perf_counter() - t1) * 1000.0
+                t_hybrid = t_rrf + t_rerank
                 hybrid_chunks_ret = [c for c, _ in reranked_hits]
                 hybrid_hit, hybrid_mrr, table_intact = self.evaluate_retrieval(
                     hybrid_chunks_ret, exp_doc, exp_sec, gt_ans
                 )
+                hybrid_rank = round(1.0 / hybrid_mrr) if hybrid_hit and hybrid_mrr > 0 else None
 
                 results["hybrid"]["hits"] += 1 if hybrid_hit else 0
                 results["hybrid"]["mrr_sum"] += hybrid_mrr
@@ -282,9 +323,12 @@ class BenchmarkRunner:
                         "id": qid,
                         "type": qtype,
                         "hit": hybrid_hit,
+                        "rank": hybrid_rank,
                         "mrr": hybrid_mrr,
-                        "latency_ms": t_hybrid,
+                        "latency_ms": round(t_hybrid, 2),
+                        "rerank_only_ms": round(t_rerank, 2),
                         "table_intact": table_intact,
+                        "top_chunk_ids": [c.chunk_id for c in hybrid_chunks_ret[:5]],
                     }
                 )
         finally:
@@ -308,6 +352,16 @@ class BenchmarkRunner:
             sum(results["naive"]["latencies"]) / total_queries if total_queries > 0 else 0.0
         )
 
+        rrf_recall = (
+            (results["hybrid_rrf"]["hits"] / total_queries) * 100.0 if total_queries > 0 else 0.0
+        )
+        rrf_mean_mrr = (
+            results["hybrid_rrf"]["mrr_sum"] / total_queries if total_queries > 0 else 0.0
+        )
+        rrf_avg_lat = (
+            sum(results["hybrid_rrf"]["latencies"]) / total_queries if total_queries > 0 else 0.0
+        )
+
         hybrid_recall = (
             (results["hybrid"]["hits"] / total_queries) * 100.0 if total_queries > 0 else 0.0
         )
@@ -321,20 +375,43 @@ class BenchmarkRunner:
             "source": source,
             "total_documents": len(docs),
             "total_chunks": len(struct_chunks),
+            "naive_total_chunks": len(naive_chunks),
             "total_queries": total_queries,
+            "config": {
+                "embedding_model": settings.embedding_model_name,
+                "reranker_model": settings.reranker_model_name,
+                "naive_chunk_chars": 500,
+                "naive_chunk_overlap": 50,
+                "struct_max_prose_chars": 1200,
+                "rrf_k": 60,
+                "candidate_pool_size": 20,
+                "top_k": 5,
+            },
             "naive": {
                 "hit_rate_at_5": naive_recall / 100.0,
                 "mrr": naive_mean_mrr,
                 "avg_latency_ms": naive_avg_lat,
+            },
+            "hybrid_rrf": {
+                "hit_rate_at_5": rrf_recall / 100.0,
+                "mrr": rrf_mean_mrr,
+                "avg_latency_ms": rrf_avg_lat,
             },
             "hybrid": {
                 "hit_rate_at_5": hybrid_recall / 100.0,
                 "mrr": hybrid_mean_mrr,
                 "avg_latency_ms": hybrid_avg_lat,
             },
+            "rerank_delta": {
+                "recall_at_5_delta_pct": round(hybrid_recall - rrf_recall, 2),
+                "mrr_delta": round(hybrid_mean_mrr - rrf_mean_mrr, 4),
+            },
             "naive_recall_at_5": naive_recall,
             "naive_mrr": naive_mean_mrr,
             "naive_latency_ms": naive_avg_lat,
+            "hybrid_rrf_recall_at_5": rrf_recall,
+            "hybrid_rrf_mrr": rrf_mean_mrr,
+            "hybrid_rrf_latency_ms": rrf_avg_lat,
             "hybrid_recall_at_5": hybrid_recall,
             "hybrid_mrr": hybrid_mean_mrr,
             "hybrid_latency_ms": hybrid_avg_lat,
