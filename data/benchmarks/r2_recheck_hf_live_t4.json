@@ -1,0 +1,4424 @@
+{
+  "run_utc": "2027-01-01T14:46:01.232280+00:00",
+  "hardware": "Tesla T4",
+  "source": "hf",
+  "limit_per_suite": 50,
+  "suites": [
+    {
+      "dataset": "t2",
+      "source": "hf",
+      "total_documents": 47,
+      "total_chunks": 228,
+      "naive_total_chunks": 482,
+      "total_queries": 50,
+      "config": {
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "reranker_model": "BAAI/bge-reranker-base",
+        "naive_chunk_chars": 500,
+        "naive_chunk_overlap": 50,
+        "struct_max_prose_chars": 1200,
+        "rrf_k": 60,
+        "candidate_pool_size": 20,
+        "top_k": 5
+      },
+      "naive": {
+        "hit_rate_at_5": 0.9,
+        "mrr": 0.7490000000000001,
+        "avg_latency_ms": 15.916114700003163
+      },
+      "hybrid_rrf": {
+        "hit_rate_at_5": 1.0,
+        "mrr": 0.9766666666666667,
+        "avg_latency_ms": 17.459944660006386
+      },
+      "hybrid": {
+        "hit_rate_at_5": 1.0,
+        "mrr": 1.0,
+        "avg_latency_ms": 858.8538035400006
+      },
+      "rerank_delta": {
+        "recall_at_5_delta_pct": 0.0,
+        "mrr_delta": 0.0233
+      },
+      "naive_recall_at_5": 90.0,
+      "naive_mrr": 0.7490000000000001,
+      "naive_latency_ms": 15.916114700003163,
+      "hybrid_rrf_recall_at_5": 100.0,
+      "hybrid_rrf_mrr": 0.9766666666666667,
+      "hybrid_rrf_latency_ms": 17.459944660006386,
+      "hybrid_recall_at_5": 100.0,
+      "hybrid_mrr": 1.0,
+      "hybrid_latency_ms": 858.8538035400006,
+      "per_query_ranks": {
+        "naive": [
+          {
+            "id": "finqa_test_0",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 32.38
+          },
+          {
+            "id": "finqa_test_1",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.76
+          },
+          {
+            "id": "finqa_test_2",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.93
+          },
+          {
+            "id": "finqa_test_3",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 14.42
+          },
+          {
+            "id": "finqa_test_4",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.17
+          },
+          {
+            "id": "finqa_test_5",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.84
+          },
+          {
+            "id": "finqa_test_6",
+            "hit": true,
+            "rank": 4,
+            "mrr": 0.25,
+            "latency_ms": 14.17
+          },
+          {
+            "id": "finqa_test_7",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 13.64
+          },
+          {
+            "id": "finqa_test_8",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.84
+          },
+          {
+            "id": "finqa_test_9",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.25
+          },
+          {
+            "id": "finqa_test_10",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.17
+          },
+          {
+            "id": "finqa_test_11",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 22.28
+          },
+          {
+            "id": "finqa_test_12",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 14.09
+          },
+          {
+            "id": "finqa_test_13",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.36
+          },
+          {
+            "id": "finqa_test_14",
+            "hit": true,
+            "rank": 3,
+            "mrr": 0.3333,
+            "latency_ms": 13.49
+          },
+          {
+            "id": "finqa_test_15",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 18.1
+          },
+          {
+            "id": "finqa_test_16",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.39
+          },
+          {
+            "id": "finqa_test_17",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 17.71
+          },
+          {
+            "id": "finqa_test_18",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.93
+          },
+          {
+            "id": "finqa_test_19",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 14.65
+          },
+          {
+            "id": "finqa_test_20",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.74
+          },
+          {
+            "id": "finqa_test_21",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 23.95
+          },
+          {
+            "id": "finqa_test_22",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 19.08
+          },
+          {
+            "id": "finqa_test_23",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 20.66
+          },
+          {
+            "id": "finqa_test_24",
+            "hit": true,
+            "rank": 4,
+            "mrr": 0.25,
+            "latency_ms": 18.0
+          },
+          {
+            "id": "finqa_test_25",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 26.36
+          },
+          {
+            "id": "finqa_test_26",
+            "hit": true,
+            "rank": 4,
+            "mrr": 0.25,
+            "latency_ms": 13.31
+          },
+          {
+            "id": "finqa_test_27",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.77
+          },
+          {
+            "id": "finqa_test_28",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.46
+          },
+          {
+            "id": "finqa_test_29",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.67
+          },
+          {
+            "id": "finqa_test_30",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.51
+          },
+          {
+            "id": "finqa_test_31",
+            "hit": true,
+            "rank": 5,
+            "mrr": 0.2,
+            "latency_ms": 14.6
+          },
+          {
+            "id": "finqa_test_32",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 19.99
+          },
+          {
+            "id": "finqa_test_33",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.46
+          },
+          {
+            "id": "finqa_test_34",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 16.93
+          },
+          {
+            "id": "finqa_test_35",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 13.25
+          },
+          {
+            "id": "finqa_test_36",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 13.39
+          },
+          {
+            "id": "finqa_test_37",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.81
+          },
+          {
+            "id": "finqa_test_38",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.73
+          },
+          {
+            "id": "finqa_test_39",
+            "hit": true,
+            "rank": 3,
+            "mrr": 0.3333,
+            "latency_ms": 13.62
+          },
+          {
+            "id": "finqa_test_40",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.06
+          },
+          {
+            "id": "finqa_test_41",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.63
+          },
+          {
+            "id": "finqa_test_42",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.86
+          },
+          {
+            "id": "finqa_test_43",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 15.31
+          },
+          {
+            "id": "finqa_test_44",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 13.31
+          },
+          {
+            "id": "finqa_test_45",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.46
+          },
+          {
+            "id": "finqa_test_46",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 13.52
+          },
+          {
+            "id": "finqa_test_47",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 20.21
+          },
+          {
+            "id": "finqa_test_48",
+            "hit": true,
+            "rank": 3,
+            "mrr": 0.3333,
+            "latency_ms": 18.39
+          },
+          {
+            "id": "finqa_test_49",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 21.2
+          }
+        ],
+        "hybrid_rrf": [
+          {
+            "id": "finqa_test_0",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 16.01
+          },
+          {
+            "id": "finqa_test_1",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.78
+          },
+          {
+            "id": "finqa_test_2",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 15.04
+          },
+          {
+            "id": "finqa_test_3",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 15.05
+          },
+          {
+            "id": "finqa_test_4",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 17.39
+          },
+          {
+            "id": "finqa_test_5",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 16.03
+          },
+          {
+            "id": "finqa_test_6",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 15.42
+          },
+          {
+            "id": "finqa_test_7",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 15.12
+          },
+          {
+            "id": "finqa_test_8",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.54
+          },
+          {
+            "id": "finqa_test_9",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 15.5
+          },
+          {
+            "id": "finqa_test_10",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.46
+          },
+          {
+            "id": "finqa_test_11",
+            "hit": true,
+            "rank": 3,
+            "mrr": 0.3333,
+            "latency_ms": 18.57
+          },
+          {
+            "id": "finqa_test_12",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.91
+          },
+          {
+            "id": "finqa_test_13",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 16.78
+          },
+          {
+            "id": "finqa_test_14",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 15.72
+          },
+          {
+            "id": "finqa_test_15",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 24.16
+          },
+          {
+            "id": "finqa_test_16",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.51
+          },
+          {
+            "id": "finqa_test_17",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.43
+          },
+          {
+            "id": "finqa_test_18",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 15.85
+          },
+          {
+            "id": "finqa_test_19",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 18.29
+          },
+          {
+            "id": "finqa_test_20",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.88
+          },
+          {
+            "id": "finqa_test_21",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 28.99
+          },
+          {
+            "id": "finqa_test_22",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 21.32
+          },
+          {
+            "id": "finqa_test_23",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 27.86
+          },
+          {
+            "id": "finqa_test_24",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 20.23
+          },
+          {
+            "id": "finqa_test_25",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 30.11
+          },
+          {
+            "id": "finqa_test_26",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.35
+          },
+          {
+            "id": "finqa_test_27",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 16.33
+          },
+          {
+            "id": "finqa_test_28",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 15.79
+          },
+          {
+            "id": "finqa_test_29",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 15.71
+          },
+          {
+            "id": "finqa_test_30",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.9
+          },
+          {
+            "id": "finqa_test_31",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.89
+          },
+          {
+            "id": "finqa_test_32",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 15.4
+          },
+          {
+            "id": "finqa_test_33",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 16.08
+          },
+          {
+            "id": "finqa_test_34",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 19.52
+          },
+          {
+            "id": "finqa_test_35",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 15.22
+          },
+          {
+            "id": "finqa_test_36",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 14.83
+          },
+          {
+            "id": "finqa_test_37",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 17.38
+          },
+          {
+            "id": "finqa_test_38",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 16.32
+          },
+          {
+            "id": "finqa_test_39",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 16.5
+          },
+          {
+            "id": "finqa_test_40",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 15.09
+          },
+          {
+            "id": "finqa_test_41",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 15.91
+          },
+          {
+            "id": "finqa_test_42",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 19.91
+          },
+          {
+            "id": "finqa_test_43",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.87
+          },
+          {
+            "id": "finqa_test_44",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 15.15
+          },
+          {
+            "id": "finqa_test_45",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 17.79
+          },
+          {
+            "id": "finqa_test_46",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 15.63
+          },
+          {
+            "id": "finqa_test_47",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 23.45
+          },
+          {
+            "id": "finqa_test_48",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 21.45
+          },
+          {
+            "id": "finqa_test_49",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 27.57
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "finqa_test_0",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 18867.34
+          },
+          {
+            "id": "finqa_test_1",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 408.7
+          },
+          {
+            "id": "finqa_test_2",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 431.29
+          },
+          {
+            "id": "finqa_test_3",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 473.6
+          },
+          {
+            "id": "finqa_test_4",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 524.67
+          },
+          {
+            "id": "finqa_test_5",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 510.34
+          },
+          {
+            "id": "finqa_test_6",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 510.27
+          },
+          {
+            "id": "finqa_test_7",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 517.81
+          },
+          {
+            "id": "finqa_test_8",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 507.34
+          },
+          {
+            "id": "finqa_test_9",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 428.2
+          },
+          {
+            "id": "finqa_test_10",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 512.16
+          },
+          {
+            "id": "finqa_test_11",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 526.69
+          },
+          {
+            "id": "finqa_test_12",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 501.78
+          },
+          {
+            "id": "finqa_test_13",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 524.34
+          },
+          {
+            "id": "finqa_test_14",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 439.7
+          },
+          {
+            "id": "finqa_test_15",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 511.48
+          },
+          {
+            "id": "finqa_test_16",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 519.13
+          },
+          {
+            "id": "finqa_test_17",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 506.45
+          },
+          {
+            "id": "finqa_test_18",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 447.85
+          },
+          {
+            "id": "finqa_test_19",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 535.6
+          },
+          {
+            "id": "finqa_test_20",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 534.36
+          },
+          {
+            "id": "finqa_test_21",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 542.49
+          },
+          {
+            "id": "finqa_test_22",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 545.33
+          },
+          {
+            "id": "finqa_test_23",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 535.13
+          },
+          {
+            "id": "finqa_test_24",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 482.42
+          },
+          {
+            "id": "finqa_test_25",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 506.82
+          },
+          {
+            "id": "finqa_test_26",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 472.58
+          },
+          {
+            "id": "finqa_test_27",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 439.16
+          },
+          {
+            "id": "finqa_test_28",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 465.19
+          },
+          {
+            "id": "finqa_test_29",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 523.82
+          },
+          {
+            "id": "finqa_test_30",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 391.06
+          },
+          {
+            "id": "finqa_test_31",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 523.65
+          },
+          {
+            "id": "finqa_test_32",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 440.03
+          },
+          {
+            "id": "finqa_test_33",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 520.87
+          },
+          {
+            "id": "finqa_test_34",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 487.85
+          },
+          {
+            "id": "finqa_test_35",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 450.32
+          },
+          {
+            "id": "finqa_test_36",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 448.4
+          },
+          {
+            "id": "finqa_test_37",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 482.89
+          },
+          {
+            "id": "finqa_test_38",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 447.25
+          },
+          {
+            "id": "finqa_test_39",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 534.38
+          },
+          {
+            "id": "finqa_test_40",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 389.04
+          },
+          {
+            "id": "finqa_test_41",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 510.69
+          },
+          {
+            "id": "finqa_test_42",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 558.05
+          },
+          {
+            "id": "finqa_test_43",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 522.92
+          },
+          {
+            "id": "finqa_test_44",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 433.21
+          },
+          {
+            "id": "finqa_test_45",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 478.39
+          },
+          {
+            "id": "finqa_test_46",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 480.3
+          },
+          {
+            "id": "finqa_test_47",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 472.79
+          },
+          {
+            "id": "finqa_test_48",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 547.71
+          },
+          {
+            "id": "finqa_test_49",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 570.89
+          }
+        ]
+      }
+    },
+    {
+      "dataset": "tatqa",
+      "source": "hf",
+      "total_documents": 12,
+      "total_chunks": 61,
+      "naive_total_chunks": 98,
+      "total_queries": 50,
+      "config": {
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "reranker_model": "BAAI/bge-reranker-base",
+        "naive_chunk_chars": 500,
+        "naive_chunk_overlap": 50,
+        "struct_max_prose_chars": 1200,
+        "rrf_k": 60,
+        "candidate_pool_size": 20,
+        "top_k": 5
+      },
+      "naive": {
+        "hit_rate_at_5": 0.86,
+        "mrr": 0.66,
+        "avg_latency_ms": 15.36625066000397
+      },
+      "hybrid_rrf": {
+        "hit_rate_at_5": 1.0,
+        "mrr": 0.99,
+        "avg_latency_ms": 15.68955745999574
+      },
+      "hybrid": {
+        "hit_rate_at_5": 1.0,
+        "mrr": 1.0,
+        "avg_latency_ms": 563.9426027000081
+      },
+      "rerank_delta": {
+        "recall_at_5_delta_pct": 0.0,
+        "mrr_delta": 0.01
+      },
+      "naive_recall_at_5": 86.0,
+      "naive_mrr": 0.66,
+      "naive_latency_ms": 15.36625066000397,
+      "hybrid_rrf_recall_at_5": 100.0,
+      "hybrid_rrf_mrr": 0.99,
+      "hybrid_rrf_latency_ms": 15.68955745999574,
+      "hybrid_recall_at_5": 100.0,
+      "hybrid_mrr": 1.0,
+      "hybrid_latency_ms": 563.9426027000081,
+      "per_query_ranks": {
+        "naive": [
+          {
+            "id": "tatqa_test_9063",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 21.33
+          },
+          {
+            "id": "tatqa_test_9064",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 13.17
+          },
+          {
+            "id": "tatqa_test_9065",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.96
+          },
+          {
+            "id": "tatqa_test_9066",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.33
+          },
+          {
+            "id": "tatqa_test_9067",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 13.81
+          },
+          {
+            "id": "tatqa_test_9068",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.12
+          },
+          {
+            "id": "tatqa_test_9069",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.72
+          },
+          {
+            "id": "tatqa_test_9070",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 15.36
+          },
+          {
+            "id": "tatqa_test_9071",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 13.29
+          },
+          {
+            "id": "tatqa_test_9072",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 12.91
+          },
+          {
+            "id": "tatqa_test_9073",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 12.59
+          },
+          {
+            "id": "tatqa_test_9074",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 14.6
+          },
+          {
+            "id": "tatqa_test_9075",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.36
+          },
+          {
+            "id": "tatqa_test_9076",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 13.18
+          },
+          {
+            "id": "tatqa_test_9077",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.57
+          },
+          {
+            "id": "tatqa_test_9078",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.6
+          },
+          {
+            "id": "tatqa_test_9079",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.96
+          },
+          {
+            "id": "tatqa_test_9080",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 19.63
+          },
+          {
+            "id": "tatqa_test_9081",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 19.52
+          },
+          {
+            "id": "tatqa_test_9082",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 17.7
+          },
+          {
+            "id": "tatqa_test_9083",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 17.3
+          },
+          {
+            "id": "tatqa_test_9084",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 20.71
+          },
+          {
+            "id": "tatqa_test_9085",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 19.01
+          },
+          {
+            "id": "tatqa_test_9086",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.62
+          },
+          {
+            "id": "tatqa_test_9087",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.88
+          },
+          {
+            "id": "tatqa_test_9088",
+            "hit": true,
+            "rank": 5,
+            "mrr": 0.2,
+            "latency_ms": 12.58
+          },
+          {
+            "id": "tatqa_test_9089",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.78
+          },
+          {
+            "id": "tatqa_test_9090",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.94
+          },
+          {
+            "id": "tatqa_test_9091",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.9
+          },
+          {
+            "id": "tatqa_test_9092",
+            "hit": true,
+            "rank": 5,
+            "mrr": 0.2,
+            "latency_ms": 12.83
+          },
+          {
+            "id": "tatqa_test_9093",
+            "hit": true,
+            "rank": 5,
+            "mrr": 0.2,
+            "latency_ms": 13.29
+          },
+          {
+            "id": "tatqa_test_9094",
+            "hit": true,
+            "rank": 5,
+            "mrr": 0.2,
+            "latency_ms": 14.58
+          },
+          {
+            "id": "tatqa_test_9095",
+            "hit": true,
+            "rank": 5,
+            "mrr": 0.2,
+            "latency_ms": 12.5
+          },
+          {
+            "id": "tatqa_test_9096",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 12.76
+          },
+          {
+            "id": "tatqa_test_9097",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 12.39
+          },
+          {
+            "id": "tatqa_test_9098",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 12.71
+          },
+          {
+            "id": "tatqa_test_9099",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 12.74
+          },
+          {
+            "id": "tatqa_test_9100",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.71
+          },
+          {
+            "id": "tatqa_test_9101",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.26
+          },
+          {
+            "id": "tatqa_test_9102",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.25
+          },
+          {
+            "id": "tatqa_test_9103",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.9
+          },
+          {
+            "id": "tatqa_test_9104",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 20.4
+          },
+          {
+            "id": "tatqa_test_9105",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.05
+          },
+          {
+            "id": "tatqa_test_9106",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 28.27
+          },
+          {
+            "id": "tatqa_test_9107",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 17.74
+          },
+          {
+            "id": "tatqa_test_9108",
+            "hit": true,
+            "rank": 3,
+            "mrr": 0.3333,
+            "latency_ms": 22.64
+          },
+          {
+            "id": "tatqa_test_9109",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 18.42
+          },
+          {
+            "id": "tatqa_test_9110",
+            "hit": true,
+            "rank": 3,
+            "mrr": 0.3333,
+            "latency_ms": 17.84
+          },
+          {
+            "id": "tatqa_test_9111",
+            "hit": true,
+            "rank": 3,
+            "mrr": 0.3333,
+            "latency_ms": 17.93
+          },
+          {
+            "id": "tatqa_test_9112",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 21.65
+          }
+        ],
+        "hybrid_rrf": [
+          {
+            "id": "tatqa_test_9063",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 20.33
+          },
+          {
+            "id": "tatqa_test_9064",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.8
+          },
+          {
+            "id": "tatqa_test_9065",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.51
+          },
+          {
+            "id": "tatqa_test_9066",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.54
+          },
+          {
+            "id": "tatqa_test_9067",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.59
+          },
+          {
+            "id": "tatqa_test_9068",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.76
+          },
+          {
+            "id": "tatqa_test_9069",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.85
+          },
+          {
+            "id": "tatqa_test_9070",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.25
+          },
+          {
+            "id": "tatqa_test_9071",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.68
+          },
+          {
+            "id": "tatqa_test_9072",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.94
+          },
+          {
+            "id": "tatqa_test_9073",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.92
+          },
+          {
+            "id": "tatqa_test_9074",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.55
+          },
+          {
+            "id": "tatqa_test_9075",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.54
+          },
+          {
+            "id": "tatqa_test_9076",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.75
+          },
+          {
+            "id": "tatqa_test_9077",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.1
+          },
+          {
+            "id": "tatqa_test_9078",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 15.07
+          },
+          {
+            "id": "tatqa_test_9079",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.38
+          },
+          {
+            "id": "tatqa_test_9080",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 20.66
+          },
+          {
+            "id": "tatqa_test_9081",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 20.17
+          },
+          {
+            "id": "tatqa_test_9082",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 19.6
+          },
+          {
+            "id": "tatqa_test_9083",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 19.17
+          },
+          {
+            "id": "tatqa_test_9084",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 21.47
+          },
+          {
+            "id": "tatqa_test_9085",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 24.35
+          },
+          {
+            "id": "tatqa_test_9086",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.55
+          },
+          {
+            "id": "tatqa_test_9087",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.19
+          },
+          {
+            "id": "tatqa_test_9088",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.85
+          },
+          {
+            "id": "tatqa_test_9089",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.77
+          },
+          {
+            "id": "tatqa_test_9090",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.62
+          },
+          {
+            "id": "tatqa_test_9091",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.02
+          },
+          {
+            "id": "tatqa_test_9092",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.62
+          },
+          {
+            "id": "tatqa_test_9093",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.98
+          },
+          {
+            "id": "tatqa_test_9094",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.32
+          },
+          {
+            "id": "tatqa_test_9095",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.86
+          },
+          {
+            "id": "tatqa_test_9096",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.15
+          },
+          {
+            "id": "tatqa_test_9097",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.17
+          },
+          {
+            "id": "tatqa_test_9098",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.8
+          },
+          {
+            "id": "tatqa_test_9099",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.08
+          },
+          {
+            "id": "tatqa_test_9100",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.77
+          },
+          {
+            "id": "tatqa_test_9101",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.11
+          },
+          {
+            "id": "tatqa_test_9102",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.85
+          },
+          {
+            "id": "tatqa_test_9103",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 13.57
+          },
+          {
+            "id": "tatqa_test_9104",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 20.15
+          },
+          {
+            "id": "tatqa_test_9105",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.38
+          },
+          {
+            "id": "tatqa_test_9106",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 28.19
+          },
+          {
+            "id": "tatqa_test_9107",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 20.43
+          },
+          {
+            "id": "tatqa_test_9108",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 20.81
+          },
+          {
+            "id": "tatqa_test_9109",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 20.15
+          },
+          {
+            "id": "tatqa_test_9110",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 18.66
+          },
+          {
+            "id": "tatqa_test_9111",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 19.68
+          },
+          {
+            "id": "tatqa_test_9112",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.79
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "tatqa_test_9063",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 4801.14
+          },
+          {
+            "id": "tatqa_test_9064",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 520.5
+          },
+          {
+            "id": "tatqa_test_9065",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 429.43
+          },
+          {
+            "id": "tatqa_test_9066",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 382.47
+          },
+          {
+            "id": "tatqa_test_9067",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 427.66
+          },
+          {
+            "id": "tatqa_test_9068",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 429.66
+          },
+          {
+            "id": "tatqa_test_9069",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 386.54
+          },
+          {
+            "id": "tatqa_test_9070",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 383.49
+          },
+          {
+            "id": "tatqa_test_9071",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 387.39
+          },
+          {
+            "id": "tatqa_test_9072",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 487.23
+          },
+          {
+            "id": "tatqa_test_9073",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 434.95
+          },
+          {
+            "id": "tatqa_test_9074",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 470.86
+          },
+          {
+            "id": "tatqa_test_9075",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 525.97
+          },
+          {
+            "id": "tatqa_test_9076",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 527.84
+          },
+          {
+            "id": "tatqa_test_9077",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 521.82
+          },
+          {
+            "id": "tatqa_test_9078",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 430.09
+          },
+          {
+            "id": "tatqa_test_9079",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 527.18
+          },
+          {
+            "id": "tatqa_test_9080",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 538.03
+          },
+          {
+            "id": "tatqa_test_9081",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 516.0
+          },
+          {
+            "id": "tatqa_test_9082",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 557.68
+          },
+          {
+            "id": "tatqa_test_9083",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 561.29
+          },
+          {
+            "id": "tatqa_test_9084",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 465.15
+          },
+          {
+            "id": "tatqa_test_9085",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 557.06
+          },
+          {
+            "id": "tatqa_test_9086",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 486.15
+          },
+          {
+            "id": "tatqa_test_9087",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 474.4
+          },
+          {
+            "id": "tatqa_test_9088",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 487.4
+          },
+          {
+            "id": "tatqa_test_9089",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 516.58
+          },
+          {
+            "id": "tatqa_test_9090",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 434.83
+          },
+          {
+            "id": "tatqa_test_9091",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 497.02
+          },
+          {
+            "id": "tatqa_test_9092",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 452.15
+          },
+          {
+            "id": "tatqa_test_9093",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 461.33
+          },
+          {
+            "id": "tatqa_test_9094",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 455.28
+          },
+          {
+            "id": "tatqa_test_9095",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 460.64
+          },
+          {
+            "id": "tatqa_test_9096",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 456.17
+          },
+          {
+            "id": "tatqa_test_9097",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 449.34
+          },
+          {
+            "id": "tatqa_test_9098",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 440.16
+          },
+          {
+            "id": "tatqa_test_9099",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 510.6
+          },
+          {
+            "id": "tatqa_test_9100",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 447.9
+          },
+          {
+            "id": "tatqa_test_9101",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 443.86
+          },
+          {
+            "id": "tatqa_test_9102",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 445.49
+          },
+          {
+            "id": "tatqa_test_9103",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 486.1
+          },
+          {
+            "id": "tatqa_test_9104",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 509.66
+          },
+          {
+            "id": "tatqa_test_9105",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 501.5
+          },
+          {
+            "id": "tatqa_test_9106",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 572.96
+          },
+          {
+            "id": "tatqa_test_9107",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 559.56
+          },
+          {
+            "id": "tatqa_test_9108",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 575.47
+          },
+          {
+            "id": "tatqa_test_9109",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 517.44
+          },
+          {
+            "id": "tatqa_test_9110",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 414.35
+          },
+          {
+            "id": "tatqa_test_9111",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 469.96
+          },
+          {
+            "id": "tatqa_test_9112",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 401.39
+          }
+        ]
+      }
+    },
+    {
+      "dataset": "ibm",
+      "source": "hf",
+      "total_documents": 26,
+      "total_chunks": 52,
+      "naive_total_chunks": 52,
+      "total_queries": 50,
+      "config": {
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "reranker_model": "BAAI/bge-reranker-base",
+        "naive_chunk_chars": 500,
+        "naive_chunk_overlap": 50,
+        "struct_max_prose_chars": 1200,
+        "rrf_k": 60,
+        "candidate_pool_size": 20,
+        "top_k": 5
+      },
+      "naive": {
+        "hit_rate_at_5": 0.8,
+        "mrr": 0.6379999999999999,
+        "avg_latency_ms": 19.635180799996306
+      },
+      "hybrid_rrf": {
+        "hit_rate_at_5": 0.9,
+        "mrr": 0.7983333333333335,
+        "avg_latency_ms": 20.190798780001842
+      },
+      "hybrid": {
+        "hit_rate_at_5": 0.82,
+        "mrr": 0.769,
+        "avg_latency_ms": 323.8874174000057
+      },
+      "rerank_delta": {
+        "recall_at_5_delta_pct": -8.0,
+        "mrr_delta": -0.0293
+      },
+      "naive_recall_at_5": 80.0,
+      "naive_mrr": 0.6379999999999999,
+      "naive_latency_ms": 19.635180799996306,
+      "hybrid_rrf_recall_at_5": 90.0,
+      "hybrid_rrf_mrr": 0.7983333333333335,
+      "hybrid_rrf_latency_ms": 20.190798780001842,
+      "hybrid_recall_at_5": 82.0,
+      "hybrid_mrr": 0.769,
+      "hybrid_latency_ms": 323.8874174000057,
+      "per_query_ranks": {
+        "naive": [
+          {
+            "id": "0",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 74.25
+          },
+          {
+            "id": "1",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 18.57
+          },
+          {
+            "id": "2",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 18.19
+          },
+          {
+            "id": "3",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 18.56
+          },
+          {
+            "id": "4",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 18.38
+          },
+          {
+            "id": "5",
+            "hit": true,
+            "rank": 3,
+            "mrr": 0.3333,
+            "latency_ms": 19.18
+          },
+          {
+            "id": "6",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 18.61
+          },
+          {
+            "id": "7",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 16.28
+          },
+          {
+            "id": "8",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 18.08
+          },
+          {
+            "id": "9",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 26.1
+          },
+          {
+            "id": "10",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 19.3
+          },
+          {
+            "id": "11",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 22.6
+          },
+          {
+            "id": "12",
+            "hit": true,
+            "rank": 5,
+            "mrr": 0.2,
+            "latency_ms": 16.28
+          },
+          {
+            "id": "13",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.71
+          },
+          {
+            "id": "14",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.05
+          },
+          {
+            "id": "15",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 19.85
+          },
+          {
+            "id": "16",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 16.12
+          },
+          {
+            "id": "17",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.63
+          },
+          {
+            "id": "18",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.1
+          },
+          {
+            "id": "19",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.37
+          },
+          {
+            "id": "20",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 12.71
+          },
+          {
+            "id": "21",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 13.19
+          },
+          {
+            "id": "22",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 11.43
+          },
+          {
+            "id": "23",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 12.61
+          },
+          {
+            "id": "24",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.19
+          },
+          {
+            "id": "25",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.09
+          },
+          {
+            "id": "26",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.58
+          },
+          {
+            "id": "27",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.41
+          },
+          {
+            "id": "28",
+            "hit": true,
+            "rank": 3,
+            "mrr": 0.3333,
+            "latency_ms": 20.7
+          },
+          {
+            "id": "29",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 12.3
+          },
+          {
+            "id": "30",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.67
+          },
+          {
+            "id": "31",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.24
+          },
+          {
+            "id": "32",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 16.44
+          },
+          {
+            "id": "33",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 12.58
+          },
+          {
+            "id": "34",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.46
+          },
+          {
+            "id": "35",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.06
+          },
+          {
+            "id": "36",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.9
+          },
+          {
+            "id": "37",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.94
+          },
+          {
+            "id": "38",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 20.55
+          },
+          {
+            "id": "39",
+            "hit": true,
+            "rank": 3,
+            "mrr": 0.3333,
+            "latency_ms": 47.53
+          },
+          {
+            "id": "40",
+            "hit": true,
+            "rank": 5,
+            "mrr": 0.2,
+            "latency_ms": 31.27
+          },
+          {
+            "id": "41",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 28.57
+          },
+          {
+            "id": "42",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 23.78
+          },
+          {
+            "id": "43",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 27.19
+          },
+          {
+            "id": "44",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 25.85
+          },
+          {
+            "id": "45",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 57.13
+          },
+          {
+            "id": "46",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 24.78
+          },
+          {
+            "id": "47",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 21.17
+          },
+          {
+            "id": "48",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 13.61
+          },
+          {
+            "id": "49",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 12.62
+          }
+        ],
+        "hybrid_rrf": [
+          {
+            "id": "0",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 16.55
+          },
+          {
+            "id": "1",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 23.65
+          },
+          {
+            "id": "2",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 21.25
+          },
+          {
+            "id": "3",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 19.16
+          },
+          {
+            "id": "4",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 18.68
+          },
+          {
+            "id": "5",
+            "hit": true,
+            "rank": 4,
+            "mrr": 0.25,
+            "latency_ms": 19.91
+          },
+          {
+            "id": "6",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 18.6
+          },
+          {
+            "id": "7",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 18.27
+          },
+          {
+            "id": "8",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 20.75
+          },
+          {
+            "id": "9",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 24.37
+          },
+          {
+            "id": "10",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 20.21
+          },
+          {
+            "id": "11",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 20.48
+          },
+          {
+            "id": "12",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 15.04
+          },
+          {
+            "id": "13",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.49
+          },
+          {
+            "id": "14",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.28
+          },
+          {
+            "id": "15",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 18.37
+          },
+          {
+            "id": "16",
+            "hit": true,
+            "rank": 3,
+            "mrr": 0.3333,
+            "latency_ms": 14.02
+          },
+          {
+            "id": "17",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 17.43
+          },
+          {
+            "id": "18",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.44
+          },
+          {
+            "id": "19",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 14.29
+          },
+          {
+            "id": "20",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.18
+          },
+          {
+            "id": "21",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 13.3
+          },
+          {
+            "id": "22",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.48
+          },
+          {
+            "id": "23",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 13.45
+          },
+          {
+            "id": "24",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.7
+          },
+          {
+            "id": "25",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.76
+          },
+          {
+            "id": "26",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.07
+          },
+          {
+            "id": "27",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.82
+          },
+          {
+            "id": "28",
+            "hit": true,
+            "rank": 4,
+            "mrr": 0.25,
+            "latency_ms": 15.73
+          },
+          {
+            "id": "29",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.02
+          },
+          {
+            "id": "30",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.48
+          },
+          {
+            "id": "31",
+            "hit": true,
+            "rank": 3,
+            "mrr": 0.3333,
+            "latency_ms": 12.6
+          },
+          {
+            "id": "32",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 21.06
+          },
+          {
+            "id": "33",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 13.02
+          },
+          {
+            "id": "34",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.51
+          },
+          {
+            "id": "35",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.14
+          },
+          {
+            "id": "36",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 12.65
+          },
+          {
+            "id": "37",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.14
+          },
+          {
+            "id": "38",
+            "hit": true,
+            "rank": 4,
+            "mrr": 0.25,
+            "latency_ms": 21.53
+          },
+          {
+            "id": "39",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 38.04
+          },
+          {
+            "id": "40",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 36.98
+          },
+          {
+            "id": "41",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 60.01
+          },
+          {
+            "id": "42",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 34.9
+          },
+          {
+            "id": "43",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 45.72
+          },
+          {
+            "id": "44",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 28.03
+          },
+          {
+            "id": "45",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 37.44
+          },
+          {
+            "id": "46",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 49.66
+          },
+          {
+            "id": "47",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 25.46
+          },
+          {
+            "id": "48",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.17
+          },
+          {
+            "id": "49",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 13.26
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "0",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 4245.03
+          },
+          {
+            "id": "1",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 267.05
+          },
+          {
+            "id": "2",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 242.45
+          },
+          {
+            "id": "3",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 234.37
+          },
+          {
+            "id": "4",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 210.38
+          },
+          {
+            "id": "5",
+            "hit": true,
+            "rank": 4,
+            "mrr": 0.25,
+            "latency_ms": 213.73
+          },
+          {
+            "id": "6",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 230.22
+          },
+          {
+            "id": "7",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 213.91
+          },
+          {
+            "id": "8",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 256.38
+          },
+          {
+            "id": "9",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 246.33
+          },
+          {
+            "id": "10",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 265.88
+          },
+          {
+            "id": "11",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 216.49
+          },
+          {
+            "id": "12",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 223.12
+          },
+          {
+            "id": "13",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 257.41
+          },
+          {
+            "id": "14",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 221.35
+          },
+          {
+            "id": "15",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 239.18
+          },
+          {
+            "id": "16",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 177.85
+          },
+          {
+            "id": "17",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 227.06
+          },
+          {
+            "id": "18",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 222.68
+          },
+          {
+            "id": "19",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 223.45
+          },
+          {
+            "id": "20",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 233.33
+          },
+          {
+            "id": "21",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 232.54
+          },
+          {
+            "id": "22",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 235.96
+          },
+          {
+            "id": "23",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 220.78
+          },
+          {
+            "id": "24",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 211.11
+          },
+          {
+            "id": "25",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 256.26
+          },
+          {
+            "id": "26",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 227.75
+          },
+          {
+            "id": "27",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 221.27
+          },
+          {
+            "id": "28",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 258.55
+          },
+          {
+            "id": "29",
+            "hit": true,
+            "rank": 5,
+            "mrr": 0.2,
+            "latency_ms": 223.08
+          },
+          {
+            "id": "30",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 257.92
+          },
+          {
+            "id": "31",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 223.33
+          },
+          {
+            "id": "32",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 257.86
+          },
+          {
+            "id": "33",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 227.83
+          },
+          {
+            "id": "34",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 225.4
+          },
+          {
+            "id": "35",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 223.5
+          },
+          {
+            "id": "36",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 224.63
+          },
+          {
+            "id": "37",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 256.96
+          },
+          {
+            "id": "38",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 259.98
+          },
+          {
+            "id": "39",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 280.48
+          },
+          {
+            "id": "40",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 255.72
+          },
+          {
+            "id": "41",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 332.1
+          },
+          {
+            "id": "42",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 272.14
+          },
+          {
+            "id": "43",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 293.57
+          },
+          {
+            "id": "44",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 279.1
+          },
+          {
+            "id": "45",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 297.87
+          },
+          {
+            "id": "46",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 313.48
+          },
+          {
+            "id": "47",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 272.15
+          },
+          {
+            "id": "48",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 258.13
+          },
+          {
+            "id": "49",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 227.27
+          }
+        ]
+      }
+    },
+    {
+      "dataset": "techqa",
+      "source": "hf",
+      "total_documents": 50,
+      "total_chunks": 734,
+      "naive_total_chunks": 2136,
+      "total_queries": 50,
+      "config": {
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "reranker_model": "BAAI/bge-reranker-base",
+        "naive_chunk_chars": 500,
+        "naive_chunk_overlap": 50,
+        "struct_max_prose_chars": 1200,
+        "rrf_k": 60,
+        "candidate_pool_size": 20,
+        "top_k": 5
+      },
+      "naive": {
+        "hit_rate_at_5": 0.22,
+        "mrr": 0.15233333333333332,
+        "avg_latency_ms": 19.270148920002157
+      },
+      "hybrid_rrf": {
+        "hit_rate_at_5": 0.98,
+        "mrr": 0.8796666666666667,
+        "avg_latency_ms": 45.75921359999256
+      },
+      "hybrid": {
+        "hit_rate_at_5": 0.94,
+        "mrr": 0.8030000000000002,
+        "avg_latency_ms": 774.0437806599925
+      },
+      "rerank_delta": {
+        "recall_at_5_delta_pct": -4.0,
+        "mrr_delta": -0.0767
+      },
+      "naive_recall_at_5": 22.0,
+      "naive_mrr": 0.15233333333333332,
+      "naive_latency_ms": 19.270148920002157,
+      "hybrid_rrf_recall_at_5": 98.0,
+      "hybrid_rrf_mrr": 0.8796666666666667,
+      "hybrid_rrf_latency_ms": 45.75921359999256,
+      "hybrid_recall_at_5": 94.0,
+      "hybrid_mrr": 0.8030000000000002,
+      "hybrid_latency_ms": 774.0437806599925,
+      "per_query_ranks": {
+        "naive": [
+          {
+            "id": "techqa_DEV_Q243",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 18.29
+          },
+          {
+            "id": "techqa_DEV_Q280",
+            "hit": true,
+            "rank": 3,
+            "mrr": 0.3333,
+            "latency_ms": 25.82
+          },
+          {
+            "id": "techqa_DEV_Q253",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 24.64
+          },
+          {
+            "id": "techqa_DEV_Q231",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 25.6
+          },
+          {
+            "id": "techqa_DEV_Q196",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 25.58
+          },
+          {
+            "id": "techqa_DEV_Q062",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 27.62
+          },
+          {
+            "id": "techqa_DEV_Q252",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 16.89
+          },
+          {
+            "id": "techqa_DEV_Q199",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 21.2
+          },
+          {
+            "id": "techqa_DEV_Q077",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 16.76
+          },
+          {
+            "id": "techqa_DEV_Q008",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 15.85
+          },
+          {
+            "id": "techqa_DEV_Q215",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 15.86
+          },
+          {
+            "id": "techqa_DEV_Q249",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 16.0
+          },
+          {
+            "id": "techqa_DEV_Q250",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 15.87
+          },
+          {
+            "id": "techqa_DEV_Q129",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 16.44
+          },
+          {
+            "id": "techqa_DEV_Q294",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 23.33
+          },
+          {
+            "id": "techqa_DEV_Q043",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 16.45
+          },
+          {
+            "id": "techqa_DEV_Q037",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 18.24
+          },
+          {
+            "id": "techqa_DEV_Q139",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 16.31
+          },
+          {
+            "id": "techqa_DEV_Q172",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 15.74
+          },
+          {
+            "id": "techqa_DEV_Q137",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 16.49
+          },
+          {
+            "id": "techqa_DEV_Q085",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 15.94
+          },
+          {
+            "id": "techqa_DEV_Q180",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 28.13
+          },
+          {
+            "id": "techqa_DEV_Q205",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 22.84
+          },
+          {
+            "id": "techqa_DEV_Q305",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 23.69
+          },
+          {
+            "id": "techqa_DEV_Q269",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 25.76
+          },
+          {
+            "id": "techqa_DEV_Q266",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 15.47
+          },
+          {
+            "id": "techqa_DEV_Q188",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 16.09
+          },
+          {
+            "id": "techqa_DEV_Q092",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 16.45
+          },
+          {
+            "id": "techqa_DEV_Q147",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 17.54
+          },
+          {
+            "id": "techqa_DEV_Q143",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 15.99
+          },
+          {
+            "id": "techqa_DEV_Q285",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 17.04
+          },
+          {
+            "id": "techqa_DEV_Q237",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 18.17
+          },
+          {
+            "id": "techqa_DEV_Q095",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 16.96
+          },
+          {
+            "id": "techqa_DEV_Q044",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 16.32
+          },
+          {
+            "id": "techqa_DEV_Q013",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 23.15
+          },
+          {
+            "id": "techqa_DEV_Q014",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 16.96
+          },
+          {
+            "id": "techqa_DEV_Q072",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 15.9
+          },
+          {
+            "id": "techqa_DEV_Q036",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 16.59
+          },
+          {
+            "id": "techqa_DEV_Q060",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 17.22
+          },
+          {
+            "id": "techqa_DEV_Q051",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 22.37
+          },
+          {
+            "id": "techqa_DEV_Q296",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 24.67
+          },
+          {
+            "id": "techqa_DEV_Q197",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 23.73
+          },
+          {
+            "id": "techqa_DEV_Q277",
+            "hit": true,
+            "rank": 3,
+            "mrr": 0.3333,
+            "latency_ms": 26.57
+          },
+          {
+            "id": "techqa_DEV_Q230",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 16.52
+          },
+          {
+            "id": "techqa_DEV_Q061",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 15.74
+          },
+          {
+            "id": "techqa_DEV_Q058",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 16.78
+          },
+          {
+            "id": "techqa_DEV_Q220",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 15.87
+          },
+          {
+            "id": "techqa_DEV_Q081",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 16.34
+          },
+          {
+            "id": "techqa_DEV_Q304",
+            "hit": true,
+            "rank": 4,
+            "mrr": 0.25,
+            "latency_ms": 23.83
+          },
+          {
+            "id": "techqa_DEV_Q174",
+            "hit": true,
+            "rank": 5,
+            "mrr": 0.2,
+            "latency_ms": 15.87
+          }
+        ],
+        "hybrid_rrf": [
+          {
+            "id": "techqa_DEV_Q243",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 29.29
+          },
+          {
+            "id": "techqa_DEV_Q280",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 27.3
+          },
+          {
+            "id": "techqa_DEV_Q253",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 54.42
+          },
+          {
+            "id": "techqa_DEV_Q231",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 60.1
+          },
+          {
+            "id": "techqa_DEV_Q196",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 73.67
+          },
+          {
+            "id": "techqa_DEV_Q062",
+            "hit": true,
+            "rank": 4,
+            "mrr": 0.25,
+            "latency_ms": 52.71
+          },
+          {
+            "id": "techqa_DEV_Q252",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 49.54
+          },
+          {
+            "id": "techqa_DEV_Q199",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 64.04
+          },
+          {
+            "id": "techqa_DEV_Q077",
+            "hit": true,
+            "rank": 5,
+            "mrr": 0.2,
+            "latency_ms": 47.1
+          },
+          {
+            "id": "techqa_DEV_Q008",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 23.99
+          },
+          {
+            "id": "techqa_DEV_Q215",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 31.19
+          },
+          {
+            "id": "techqa_DEV_Q249",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 33.94
+          },
+          {
+            "id": "techqa_DEV_Q250",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 35.74
+          },
+          {
+            "id": "techqa_DEV_Q129",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 40.02
+          },
+          {
+            "id": "techqa_DEV_Q294",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 65.01
+          },
+          {
+            "id": "techqa_DEV_Q043",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 32.03
+          },
+          {
+            "id": "techqa_DEV_Q037",
+            "hit": true,
+            "rank": 5,
+            "mrr": 0.2,
+            "latency_ms": 35.55
+          },
+          {
+            "id": "techqa_DEV_Q139",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 32.39
+          },
+          {
+            "id": "techqa_DEV_Q172",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 29.42
+          },
+          {
+            "id": "techqa_DEV_Q137",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 42.82
+          },
+          {
+            "id": "techqa_DEV_Q085",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 27.61
+          },
+          {
+            "id": "techqa_DEV_Q180",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 72.56
+          },
+          {
+            "id": "techqa_DEV_Q205",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 75.33
+          },
+          {
+            "id": "techqa_DEV_Q305",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 76.88
+          },
+          {
+            "id": "techqa_DEV_Q269",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 119.86
+          },
+          {
+            "id": "techqa_DEV_Q266",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 21.89
+          },
+          {
+            "id": "techqa_DEV_Q188",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 27.38
+          },
+          {
+            "id": "techqa_DEV_Q092",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 25.58
+          },
+          {
+            "id": "techqa_DEV_Q147",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 33.13
+          },
+          {
+            "id": "techqa_DEV_Q143",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 33.91
+          },
+          {
+            "id": "techqa_DEV_Q285",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 38.95
+          },
+          {
+            "id": "techqa_DEV_Q237",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 43.29
+          },
+          {
+            "id": "techqa_DEV_Q095",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 46.99
+          },
+          {
+            "id": "techqa_DEV_Q044",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 38.63
+          },
+          {
+            "id": "techqa_DEV_Q013",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 35.56
+          },
+          {
+            "id": "techqa_DEV_Q014",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 41.92
+          },
+          {
+            "id": "techqa_DEV_Q072",
+            "hit": true,
+            "rank": 3,
+            "mrr": 0.3333,
+            "latency_ms": 31.76
+          },
+          {
+            "id": "techqa_DEV_Q036",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 47.4
+          },
+          {
+            "id": "techqa_DEV_Q060",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 44.61
+          },
+          {
+            "id": "techqa_DEV_Q051",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 103.9
+          },
+          {
+            "id": "techqa_DEV_Q296",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 71.83
+          },
+          {
+            "id": "techqa_DEV_Q197",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 69.51
+          },
+          {
+            "id": "techqa_DEV_Q277",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 72.04
+          },
+          {
+            "id": "techqa_DEV_Q230",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 27.19
+          },
+          {
+            "id": "techqa_DEV_Q061",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 31.98
+          },
+          {
+            "id": "techqa_DEV_Q058",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 45.53
+          },
+          {
+            "id": "techqa_DEV_Q220",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 31.8
+          },
+          {
+            "id": "techqa_DEV_Q081",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 39.67
+          },
+          {
+            "id": "techqa_DEV_Q304",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 27.19
+          },
+          {
+            "id": "techqa_DEV_Q174",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 23.79
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "techqa_DEV_Q243",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 4602.21
+          },
+          {
+            "id": "techqa_DEV_Q280",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 620.61
+          },
+          {
+            "id": "techqa_DEV_Q253",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 660.54
+          },
+          {
+            "id": "techqa_DEV_Q231",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 701.99
+          },
+          {
+            "id": "techqa_DEV_Q196",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 719.51
+          },
+          {
+            "id": "techqa_DEV_Q062",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 715.8
+          },
+          {
+            "id": "techqa_DEV_Q252",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 689.92
+          },
+          {
+            "id": "techqa_DEV_Q199",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 699.03
+          },
+          {
+            "id": "techqa_DEV_Q077",
+            "hit": true,
+            "rank": 3,
+            "mrr": 0.3333,
+            "latency_ms": 665.61
+          },
+          {
+            "id": "techqa_DEV_Q008",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 634.57
+          },
+          {
+            "id": "techqa_DEV_Q215",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 658.89
+          },
+          {
+            "id": "techqa_DEV_Q249",
+            "hit": true,
+            "rank": 3,
+            "mrr": 0.3333,
+            "latency_ms": 656.33
+          },
+          {
+            "id": "techqa_DEV_Q250",
+            "hit": true,
+            "rank": 3,
+            "mrr": 0.3333,
+            "latency_ms": 659.05
+          },
+          {
+            "id": "techqa_DEV_Q129",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 678.97
+          },
+          {
+            "id": "techqa_DEV_Q294",
+            "hit": true,
+            "rank": 4,
+            "mrr": 0.25,
+            "latency_ms": 696.23
+          },
+          {
+            "id": "techqa_DEV_Q043",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 651.14
+          },
+          {
+            "id": "techqa_DEV_Q037",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 663.0
+          },
+          {
+            "id": "techqa_DEV_Q139",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 667.09
+          },
+          {
+            "id": "techqa_DEV_Q172",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 665.54
+          },
+          {
+            "id": "techqa_DEV_Q137",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 675.89
+          },
+          {
+            "id": "techqa_DEV_Q085",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 652.03
+          },
+          {
+            "id": "techqa_DEV_Q180",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 736.86
+          },
+          {
+            "id": "techqa_DEV_Q205",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 743.17
+          },
+          {
+            "id": "techqa_DEV_Q305",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 728.12
+          },
+          {
+            "id": "techqa_DEV_Q269",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 794.98
+          },
+          {
+            "id": "techqa_DEV_Q266",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 637.6
+          },
+          {
+            "id": "techqa_DEV_Q188",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 676.32
+          },
+          {
+            "id": "techqa_DEV_Q092",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 671.7
+          },
+          {
+            "id": "techqa_DEV_Q147",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 668.39
+          },
+          {
+            "id": "techqa_DEV_Q143",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 648.03
+          },
+          {
+            "id": "techqa_DEV_Q285",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 700.02
+          },
+          {
+            "id": "techqa_DEV_Q237",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 709.85
+          },
+          {
+            "id": "techqa_DEV_Q095",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 724.75
+          },
+          {
+            "id": "techqa_DEV_Q044",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 708.75
+          },
+          {
+            "id": "techqa_DEV_Q013",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 696.8
+          },
+          {
+            "id": "techqa_DEV_Q014",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 701.59
+          },
+          {
+            "id": "techqa_DEV_Q072",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 677.05
+          },
+          {
+            "id": "techqa_DEV_Q036",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 713.13
+          },
+          {
+            "id": "techqa_DEV_Q060",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 733.59
+          },
+          {
+            "id": "techqa_DEV_Q051",
+            "hit": true,
+            "rank": 2,
+            "mrr": 0.5,
+            "latency_ms": 798.92
+          },
+          {
+            "id": "techqa_DEV_Q296",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 763.1
+          },
+          {
+            "id": "techqa_DEV_Q197",
+            "hit": true,
+            "rank": 5,
+            "mrr": 0.2,
+            "latency_ms": 760.6
+          },
+          {
+            "id": "techqa_DEV_Q277",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 743.44
+          },
+          {
+            "id": "techqa_DEV_Q230",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 694.76
+          },
+          {
+            "id": "techqa_DEV_Q061",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 706.23
+          },
+          {
+            "id": "techqa_DEV_Q058",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 723.97
+          },
+          {
+            "id": "techqa_DEV_Q220",
+            "hit": false,
+            "rank": null,
+            "mrr": 0.0,
+            "latency_ms": 709.18
+          },
+          {
+            "id": "techqa_DEV_Q081",
+            "hit": true,
+            "rank": 5,
+            "mrr": 0.2,
+            "latency_ms": 720.48
+          },
+          {
+            "id": "techqa_DEV_Q304",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 684.19
+          },
+          {
+            "id": "techqa_DEV_Q174",
+            "hit": true,
+            "rank": 1,
+            "mrr": 1.0,
+            "latency_ms": 692.67
+          }
+        ]
+      }
+    }
+  ]
+}

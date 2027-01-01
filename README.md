@@ -54,24 +54,25 @@ Evaluated across **4 Official Third-Party Hugging Face Public Benchmarks** on an
   <img src="assets/benchmark_chart.svg" alt="SpecRAG vs Naive RAG Benchmark Results across 4 Hugging Face Suites" width="100%" />
 </p>
 
-### 1. Multi-Corpus Scaled Evaluation (Historical Pre-R1 Live Hugging Face Hub Stream)
+### 1. Post-R1 Verified Multi-Corpus Evaluation (Live Hugging Face Hub Stream · Tesla T4 GPU)
 
-> **Benchmark Integrity Note (`R1` / `R2`):** The live 4-suite numbers below are **historical pre-R1 full-pipeline retrieval results** on Google Colab T4 GPU (Structure-Aware Chunking + BM25 + Qdrant Dense + RRF + Cross-Encoder). In particular, **`22.0% → 94.0%` on TechQA measures full-pipeline retrieval recall, not Cross-Encoder reranking alone and not answer accuracy.** See the post-R1 isolated reranking recheck below and [`BENCHMARK_RESULTS.md`](BENCHMARK_RESULTS.md) for full per-query details.
+> **Benchmark Integrity Note (`R1` / `R2`):** Evaluated post-R1 with strict exact `doc_id` + supporting evidence matching and **isolated Cross-Encoder reranking on identical 20-candidate pools** ([`data/benchmarks/r2_recheck_hf_live_t4.json`](data/benchmarks/r2_recheck_hf_live_t4.json)).  
+> Note: **`22.0% → 94.0%` (and `22.0% → 98.0%` for Stage 1 RRF) on TechQA measures full-pipeline retrieval Recall@5 — never Cross-Encoder reranking alone and never end-to-end answer accuracy.**
 
-- **Total Queries Evaluated:** 200 (50 per benchmark suite)
-- **Total Corpus Scale:** 135 documents / 1,075 indexed chunks
-- **Baseline (Phase A):** Fixed-window 500-character chunking (~100–125 tokens, 50-character overlap) + `BAAI/bge-small-en-v1.5` dense cosine similarity.
-- **Production Pipeline (Phase B):** Structure-aware table preservation + hierarchical breadcrumbs + BM25Okapi + Qdrant Dense + RRF (Top-20) + `BAAI/bge-reranker-base` Cross-Encoder.
+- **Total Queries Evaluated:** 200 (50 per suite) · **Corpus Scale:** 135 docs / 1,075 structural chunks (2,768 naive chunks)
+- **Phase A (Naive):** 500-char fixed-window (50-char overlap) + `BAAI/bge-small-en-v1.5` dense cosine similarity.
+- **Phase B1 (Hybrid RRF, Pre-Rerank):** Structure-aware tables + breadcrumbs + BM25Okapi + Qdrant Dense + RRF ($k_0=60$, Pool=20).
+- **Phase B2 (+ Cross-Encoder):** Identical 20-candidate pool reranked by `BAAI/bge-reranker-base` to Top-5.
 
-| Benchmark Suite *(Pre-R1 Historical)* | Corpus Scale | Phase A: Naive Recall@5 | Phase B: Full Hybrid Recall@5 | Phase A MRR | Phase B MRR (Full Pipeline) | GPU Latency (T4) |
+| Benchmark Suite *(Post-R1 · T4 GPU)* | Scale *(docs / struct)* | Phase A: Naive *(Recall@5 / MRR)* | Phase B1: Hybrid RRF *(Pre-Rerank)* | Phase B2: + Cross-Encoder *(Same Pool)* | Isolated Rerank Δ | Latency *(T4: RRF / Rerank)* |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1. T²-RAGBench (`FinQA`)** | 47 docs / 228 chunks | 96.0% | **100.0%** | 0.800 | **1.000** (+0.200) | 578.5 ms |
-| **2. TAT-DQA (`TAT-QA`)** | 12 docs / 61 chunks | 96.0% | **100.0%** | 0.786 | **1.000** (+0.214) | 553.9 ms |
-| **3. IBM TechReport** | 26 docs / 52 chunks | 80.0% | **82.0%** | 0.638 | **0.769** (+0.131) | 316.4 ms |
-| **4. TechQA (`galileo-ai/ragbench`)** | 50 docs / 734 chunks | 22.0% | **94.0%** (+72.0%) | 0.152 | **0.803** (+0.651) | 721.9 ms |
-| **Historical Live Average** | **135 docs / 1,075 chunks** | **73.5%** | **94.0%** (+20.5%) | **0.594** | **0.893** (+0.299) | **542.7 ms** |
+| **1. T²-RAGBench (`FinQA`)** | 47 / 228 | 90.0% / 0.749 | 100.0% / 0.977 | **100.0% / 1.000** | +0.0% / **+0.023** | 17.5 / 858.9 ms |
+| **2. TAT-DQA (`TAT-QA`)** | 12 / 61 | 86.0% / 0.660 | 100.0% / 0.990 | **100.0% / 1.000** | +0.0% / **+0.010** | 15.7 / 563.9 ms |
+| **3. IBM TechReport** | 26 / 52 | 80.0% / 0.638 | **90.0% / 0.798** | 82.0% / 0.769 | **-8.0%** / **-0.029** | 20.2 / 323.9 ms |
+| **4. TechQA (`galileo-ai/ragbench`)** | 50 / 734 | 22.0% / 0.152 | **98.0% / 0.880** | 94.0% / 0.803 | **-4.0%** / **-0.077** | 45.8 / 774.0 ms |
+| **Live 4-Suite Average (200q)** | **135 / 1,075** | **69.5% / 0.550** | **97.0% / 0.911** | **94.0% / 0.893** | **-3.0% / -0.018** | **24.8 / 630.2 ms** |
 
-### 2. Post-R1 Verified Offline Pack (Isolated Reranking on Identical Candidate Pools)
+### 2. Post-R1 Verified Offline Pack (Local CPU · Isolated Reranking)
 
 - **Total Queries Evaluated:** 40 (20 `T²-RAGBench`, 20 `IBM TechReport`) · **Corpus Scale:** 2 docs / 12 structural chunks (8 naive) · **Artifact:** [`data/benchmarks/r2_recheck_offline.json`](data/benchmarks/r2_recheck_offline.json)
 
